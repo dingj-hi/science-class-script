@@ -5,6 +5,7 @@ science-class-script 交付自检脚本
 
 用法:
     python check_output.py <稿件.md>
+    python check_output.py <稿件.md> --json   # 机器可读结果（网页后台 / 其他程序调用）
 
 检查内容:
   1. 信息块（课题/稿型/时长/依据/来源说明）
@@ -15,6 +16,7 @@ science-class-script 交付自检脚本
   6. 违规词（提分/保过/...）
 退出码: 0 = 全部通过；1 = 有 FAIL
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -44,10 +46,12 @@ def detect_type(text: str, name: str):
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("用法: python check_output.py <稿件.md>")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    as_json = "--json" in sys.argv
+    if not args:
+        print("用法: python check_output.py <稿件.md> [--json]")
         return 1
-    p = Path(sys.argv[1])
+    p = Path(args[0])
     if not p.exists():
         print("FAIL  文件不存在:", p)
         return 1
@@ -157,13 +161,22 @@ def main():
     check(vague <= 3, "教案式表述不过量", f"「引导学生…」出现 {vague} 次（应改写成师：原话）")
 
     # 输出
-    n_fail = 0
+    n_fail = sum(1 for lv, _, _ in results if lv == "FAIL")
+    if as_json:
+        print(json.dumps({
+            "kind": kind,
+            "file": p.name,
+            "passed": n_fail == 0,
+            "failed": n_fail,
+            "results": [{"level": lv, "label": lb, "detail": dt} for lv, lb, dt in results],
+            "stats": {"teacher_lines": teacher_lines, "followup": followup,
+                      "student_replies": stu_lines, "transitions": trans, "chars": len(text)},
+        }, ensure_ascii=False))
+        return 0 if n_fail == 0 else 1
     print(f"\n== 自检: {p.name}  稿型={kind} ==")
     if kind == "逐字稿":
         print("   （逐字稿 = 有学生的 40 分钟正规课堂；10 分钟无生试讲请用「试讲」稿型）")
     for lv, label, detail in results:
-        if lv == "FAIL":
-            n_fail += 1
         print(f"[{lv}] {label}" + (f"  —— {detail}" if detail else ""))
     print("=" * 46)
     print(f"结果: {'全部通过 ✅' if n_fail == 0 else f'{n_fail} 项未通过 ❌'}")

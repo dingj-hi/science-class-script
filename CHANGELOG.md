@@ -18,6 +18,7 @@
 - `index.html`：首屏加绿色「下载前先看：包里到底有哪些真实数据」区块与数据卡一览入口；版本号 0.6.0
 - `references/textbook-index.md`：覆盖状态表加「数据卡」列（五上 28/28）
 - `scripts/build_bundle.py`：合集开头说明数据卡不在合集内、按需取用
+- `scripts/check_output.py`：新增 `--json` 参数，输出机器可读结果（稿型 / 逐项通过与否 / 统计），供网页后台与其他程序调用；不传参数时输出不变
 - 重新生成 `bundle/science-class-script.bundle.md`
 
 ## v0.5.0 (2027-01-01)
