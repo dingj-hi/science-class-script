@@ -26,6 +26,12 @@
   .card a.btn:hover { background:#155443; }
   .note { margin-top:22px; background:var(--warm); border-left:3px solid #c9a227; padding:12px 16px;
           font-size:13px; color:#555; border-radius:0 6px 6px 0; }
+  .cover { margin-top:18px; background:var(--soft); border:1px solid #bcd8cc; border-radius:8px; padding:16px 18px; font-size:14px; color:#274238; }
+  .cover h2 { font-size:15px; margin:0 0 6px; font-family:"Microsoft YaHei",sans-serif; color:var(--accent); letter-spacing:.5px; }
+  .cover b { color:#163028; }
+  .cover a { color:var(--accent); }
+  .cover ul { margin:8px 0 0; padding-left:18px; }
+  .cover li { margin:3px 0; }
   .foot { margin-top:30px; font-size:13px; color:var(--muted); }
   .foot a { color:var(--accent); }
   @media (max-width:720px) { .cards { grid-template-columns:1fr; } header h1 { font-size:26px; } }
@@ -36,9 +42,24 @@
   <header>
     <h1>小学科学 · 说课稿 / 上课逐字稿</h1>
     <p>给小学科学老师的备课技能：说出年级 + 册次 + 课题，拿到能直接开口念的稿子。</p>
-    <p>通用 AI 技能包 v0.5.0 · 任意能读指令或文件的 AI 应用均可使用，不绑定平台</p>
+    <p>通用 AI 技能包 v0.6.0 · 任意能读指令或文件的 AI 应用均可使用，不绑定平台</p>
   </header>
   <div class="rule"></div>
+
+  <div class="cover">
+    <h2>下载前先看：包里到底有哪些真实数据</h2>
+    <b>能生成：教科版小学科学 五年级上册（2026 秋修订）4 个单元 28 课</b>，一问即出稿。
+    <ul>
+      <li><b>28 张课时数据卡</b>（<code>data/lessons/</code>，一课一卡 3.4–4.4 千字）：知识点 7 条、教材定位、学情、四素养目标、重难点、器材、活动流程与建议时长、当堂检测含答案、板书</li>
+      <li><b>全册知识清单</b>：28 课共 196 条知识点 + 4 篇单元拓展</li>
+      <li><b>学期教学计划</b>：教材结构、学情、目标、重难点、20 周进度表</li>
+    </ul>
+    <b>不能生成：</b>其他年级、其他册次、其他版本（未收录）；包内也没有课本原文扫描件、课件图片、实验视频，<b>没有课本页码</b>。
+    未收录的课题，AI 会按课标通用设计并在稿首标注「未收录，教材依据待核对」，不会假装有教材依据。
+    详情见 <a href="https://github.com/dingj-hi/science-class-script/blob/main/data/README.md">数据覆盖说明</a> ·
+    <a href="https://github.com/dingj-hi/science-class-script/blob/main/data/manifest.json">manifest.json</a> ·
+    <a href="data/index.html"><b>查看 28 张数据卡一览 →</b></a>
+  </div>
 
   <div class="cards">
     <div class="card">
@@ -59,7 +80,7 @@
     <strong>怎么用：</strong>下载这个包 → 交给任意 AI 即可。支持技能机制的客户端放进技能目录；
     支持自定义指令或知识文件的应用，上传单文件合集
     <a href="https://github.com/dingj-hi/science-class-script/blob/main/bundle/science-class-script.bundle.md">bundle/science-class-script.bundle.md</a>；
-    只有聊天框的网页或手机 AI，把这份合集当附件发过去，然后说「五年级上册 研究放大镜，给我一份 40 分钟上课逐字稿」。
+    只有聊天框的网页或手机 AI，把这份合集当附件发过去，然后说「五年级上册 研究放大镜，给我一份 40 分钟上课逐字稿」。<br>要按教材数据出稿：把 <code>data/lessons/</code> 里对应那一课的卡片（如 <code>1.2-怎样放得更大.md</code>）连同合集一起发过去，说「按这个数据写 1.2 的上课逐字稿」。
     详见 <a href="https://github.com/dingj-hi/science-class-script#readme">README</a>。
   </div>
 
@@ -78,6 +99,7 @@
     <a href="https://github.com/dingj-hi/science-class-script">仓库源码</a> ·
     <a href="https://github.com/dingj-hi/science-class-script#readme">README</a> ·
     <a href="https://github.com/dingj-hi/science-class-script/blob/main/USAGE.md">使用说明</a> ·
+    <a href="https://github.com/dingj-hi/science-class-script/blob/main/data/README.md">数据覆盖</a> ·
     MIT License
   </div>
 </div>

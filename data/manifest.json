@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "package_version": "0.6.0",
+  "updated": "2027-01-01",
+  "coverage_summary": "仅收录教科版小学科学 五年级上册（2024年审定，2026秋修订）：4 单元 28 课。其他年级/册次/版本均未收录。",
+  "editions": [
+    {
+      "id": "jkn-5a-2026autumn",
+      "textbook": "教科版小学科学（2024年审定，2026秋修订）",
+      "grade": "五年级上册",
+      "unit_count": 4,
+      "lesson_count": 28,
+      "units": [
+        {
+          "no": 1,
+          "name": "微小世界",
+          "lesson_ids": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7"
+          ]
+        },
+        {
+          "no": 2,
+          "name": "工具与技术",
+          "lesson_ids": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7"
+          ]
+        },
+        {
+          "no": 3,
+          "name": "运动和力",
+          "lesson_ids": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6",
+            "3.7"
+          ]
+        },
+        {
+          "no": 4,
+          "name": "地球表面的变化",
+          "lesson_ids": [
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.4",
+            "4.5",
+            "4.6",
+            "4.7"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "研究放大镜",
+          "unit": 1,
+          "file": "data/lessons/1.1-研究放大镜.md",
+          "knowledge_points": 7,
+          "chars": 3897
+        },
+        {
+          "id": "1.2",
+          "title": "怎样放得更大",
+          "unit": 1,
+          "file": "data/lessons/1.2-怎样放得更大.md",
+          "knowledge_points": 7,
+          "chars": 3656
+        },
+        {
+          "id": "1.3",
+          "title": "用简易显微镜观察",
+          "unit": 1,
+          "file": "data/lessons/1.3-用简易显微镜观察.md",
+          "knowledge_points": 7,
+          "chars": 4110
+        },
+        {
+          "id": "1.4",
+          "title": "用光学显微镜观察",
+          "unit": 1,
+          "file": "data/lessons/1.4-用光学显微镜观察.md",
+          "knowledge_points": 7,
+          "chars": 3804
+        },
+        {
+          "id": "1.5",
+          "title": "观察细胞",
+          "unit": 1,
+          "file": "data/lessons/1.5-观察细胞.md",
+          "knowledge_points": 7,
+          "chars": 3665
+        },
+        {
+          "id": "1.6",
+          "title": "观察水中的微小生物",
+          "unit": 1,
+          "file": "data/lessons/1.6-观察水中的微小生物.md",
+          "knowledge_points": 7,
+          "chars": 3891
+        },
+        {
+          "id": "1.7",
+          "title": "微生物与人类",
+          "unit": 1,
+          "file": "data/lessons/1.7-微生物与人类.md",
+          "knowledge_points": 7,
+          "chars": 3672
+        },
+        {
+          "id": "2.1",
+          "title": "各种各样的工具",
+          "unit": 2,
+          "file": "data/lessons/2.1-各种各样的工具.md",
+          "knowledge_points": 7,
+          "chars": 3677
+        },
+        {
+          "id": "2.2",
+          "title": "独轮车省力的秘密",
+          "unit": 2,
+          "file": "data/lessons/2.2-独轮车省力的秘密.md",
+          "knowledge_points": 7,
+          "chars": 3886
+        },
+        {
+          "id": "2.3",
+          "title": "制作独轮车",
+          "unit": 2,
+          "file": "data/lessons/2.3-制作独轮车.md",
+          "knowledge_points": 7,
+          "chars": 4232
+        },
+        {
+          "id": "2.4",
+          "title": "巧用斜面",
+          "unit": 2,
+          "file": "data/lessons/2.4-巧用斜面.md",
+          "knowledge_points": 7,
+          "chars": 3916
+        },
+        {
+          "id": "2.5",
+          "title": "妙用滑轮",
+          "unit": 2,
+          "file": "data/lessons/2.5-妙用滑轮.md",
+          "knowledge_points": 7,
+          "chars": 3436
+        },
+        {
+          "id": "2.6",
+          "title": "给小车安装方向盘",
+          "unit": 2,
+          "file": "data/lessons/2.6-给小车安装方向盘.md",
+          "knowledge_points": 7,
+          "chars": 3566
+        },
+        {
+          "id": "2.7",
+          "title": "社会发展与工具和技术",
+          "unit": 2,
+          "file": "data/lessons/2.7-社会发展与工具和技术.md",
+          "knowledge_points": 7,
+          "chars": 4088
+        },
+        {
+          "id": "3.1",
+          "title": "拆解我的小车模型",
+          "unit": 3,
+          "file": "data/lessons/3.1-拆解我的小车模型.md",
+          "knowledge_points": 7,
+          "chars": 3468
+        },
+        {
+          "id": "3.2",
+          "title": "用重物驱动小车",
+          "unit": 3,
+          "file": "data/lessons/3.2-用重物驱动小车.md",
+          "knowledge_points": 7,
+          "chars": 3531
+        },
+        {
+          "id": "3.3",
+          "title": "用弹力驱动小车",
+          "unit": 3,
+          "file": "data/lessons/3.3-用弹力驱动小车.md",
+          "knowledge_points": 7,
+          "chars": 3708
+        },
+        {
+          "id": "3.4",
+          "title": "测量力的大小",
+          "unit": 3,
+          "file": "data/lessons/3.4-测量力的大小.md",
+          "knowledge_points": 7,
+          "chars": 3490
+        },
+        {
+          "id": "3.5",
+          "title": "摩擦力的比较",
+          "unit": 3,
+          "file": "data/lessons/3.5-摩擦力的比较.md",
+          "knowledge_points": 7,
+          "chars": 3546
+        },
+        {
+          "id": "3.6",
+          "title": "制作“月球小车”",
+          "unit": 3,
+          "file": "data/lessons/3.6-制作“月球小车”.md",
+          "knowledge_points": 7,
+          "chars": 4036
+        },
+        {
+          "id": "3.7",
+          "title": "评价“月球小车”",
+          "unit": 3,
+          "file": "data/lessons/3.7-评价“月球小车”.md",
+          "knowledge_points": 7,
+          "chars": 3561
+        },
+        {
+          "id": "4.1",
+          "title": "地球的表面",
+          "unit": 4,
+          "file": "data/lessons/4.1-地球的表面.md",
+          "knowledge_points": 7,
+          "chars": 3776
+        },
+        {
+          "id": "4.2",
+          "title": "火山喷发对地表的作用",
+          "unit": 4,
+          "file": "data/lessons/4.2-火山喷发对地表的作用.md",
+          "knowledge_points": 7,
+          "chars": 4079
+        },
+        {
+          "id": "4.3",
+          "title": "地震对地表的作用",
+          "unit": 4,
+          "file": "data/lessons/4.3-地震对地表的作用.md",
+          "knowledge_points": 7,
+          "chars": 3700
+        },
+        {
+          "id": "4.4",
+          "title": "地球表面的岩石",
+          "unit": 4,
+          "file": "data/lessons/4.4-地球表面的岩石.md",
+          "knowledge_points": 7,
+          "chars": 3480
+        },
+        {
+          "id": "4.5",
+          "title": "岩石的类别与变化",
+          "unit": 4,
+          "file": "data/lessons/4.5-岩石的类别与变化.md",
+          "knowledge_points": 7,
+          "chars": 3566
+        },
+        {
+          "id": "4.6",
+          "title": "水对地表的作用",
+          "unit": 4,
+          "file": "data/lessons/4.6-水对地表的作用.md",
+          "knowledge_points": 7,
+          "chars": 3789
+        },
+        {
+          "id": "4.7",
+          "title": "风对地表的作用",
+          "unit": 4,
+          "file": "data/lessons/4.7-风对地表的作用.md",
+          "knowledge_points": 7,
+          "chars": 3526
+        }
+      ],
+      "extra_files": {
+        "knowledge_list": "data/五上-知识清单.md",
+        "teaching_plan": "data/五上-教学计划.md"
+      },
+      "card_fields": [
+        "本课知识点",
+        "教材定位",
+        "学情分析",
+        "教学目标（核心素养）",
+        "教学重点",
+        "教学难点",
+        "器材准备",
+        "活动流程（推荐时长）",
+        "当堂检测（含答案）",
+        "板书设计",
+        "课堂小结参考"
+      ],
+      "not_included": [
+        "课本原文与插图（电子课本PDF为扫描版，无文字层）",
+        "课件PPT原件与课件图片",
+        "实验视频",
+        "课本页码",
+        "单元小结与科学阅读的独立数据卡",
+        "其他年级、册次、教材版本"
+      ]
+    }
+  ],
+  "not_covered": {
+    "other_grades": "未收录",
+    "other_editions": "未收录（仅教科版五上）",
+    "behavior": "遇到未收录的册次/课题时，按课标通用设计并在文首标注「未收录，教材依据待核对」，不得编造单元名与页码"
+  },
+  "source": "2026秋教科版五上教师资料包：教学工作计划及进度表 / 全册知识点整理 / 28课时教学设计 / 课时作业",
+  "usage_boundary": "仅供教师个人备课与教研使用，不得转售或作为商品内容二次分发",
+  "total_knowledge_points": 196
+}
