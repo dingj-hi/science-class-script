@@ -23,6 +23,11 @@ body:
         - 公开课全案
         - 还没用，只是看看
   - type: input
+    id: app
+    attributes:
+      label: 你用的哪个 AI 应用
+      placeholder: 例如：Claude Code / Cursor / ChatGPT / 豆包 / Kimi（不同模型出稿质量会有差异）
+  - type: input
     id: lesson
     attributes:
       label: 哪个年级、哪一课
