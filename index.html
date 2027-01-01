@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小学科学 · 说课稿 / 上课逐字稿</title>
+<link rel="icon" href="data:,">
 <style>
   :root { --ink:#1c1c1e; --muted:#6b6f76; --line:#e4e2dc; --paper:#fffefb; --accent:#1f6f5c; --soft:#eaf3ef; --warm:#f6f2e8; }
   * { box-sizing:border-box; }
@@ -13,6 +14,13 @@
   header h1 { font-size:32px; line-height:1.3; margin:0 0 10px; letter-spacing:.5px; }
   header p { color:var(--muted); margin:0 0 6px; font-size:15.5px; }
   .rule { height:2px; background:var(--accent); margin:26px 0 34px; opacity:.85; }
+  .live { margin:18px 0 0; background:#1f6f5c; color:#eef6f2; border-radius:10px; padding:20px 22px;
+          display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  .live h2 { font-size:19px; margin:0 0 6px; color:#fff; }
+  .live p { margin:0; font-size:13.5px; line-height:1.75; max-width:600px; color:#dcece5; }
+  .live a.btn { display:inline-block; text-decoration:none; color:#16443a; background:#fff; font-weight:700;
+                padding:11px 20px; border-radius:8px; font-size:14.5px; font-family:"Microsoft YaHei",sans-serif; white-space:nowrap; }
+  .live a.btn:hover { background:#eaf3ef; }
   .cards { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   .card { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:22px 22px 18px;
           box-shadow:0 2px 10px rgba(0,0,0,.04); display:flex; flex-direction:column; }
@@ -42,9 +50,18 @@
   <header>
     <h1>小学科学 · 说课稿 / 上课逐字稿</h1>
     <p>给小学科学老师的备课技能：说出年级 + 册次 + 课题，拿到能直接开口念的稿子。</p>
-    <p>通用 AI 技能包 v0.6.0 · 任意能读指令或文件的 AI 应用均可使用，不绑定平台</p>
+    <p>通用 AI 技能包 v0.6.1 · 任意能读指令或文件的 AI 应用均可使用，不绑定平台</p>
   </header>
   <div class="rule"></div>
+
+  <div class="live">
+    <div>
+      <h2>在线网页版 · 打开就能出稿</h2>
+      <p>不用下载、不用安装、不用上传：知识库（28 张数据卡 + 写作规则）就在网页后面，选课 → 点「生成稿件」→ 自动质检。
+      没填 Key 时给你拼好的提示词，复制去豆包就行；填自己的 Key 可在这页直接出稿，Key 只存你的浏览器里。</p>
+    </div>
+    <a class="btn" href="app/index.html">打开网页出稿台 →</a>
+  </div>
 
   <div class="cover">
     <h2>下载前先看：包里到底有哪些真实数据</h2>
@@ -102,6 +119,7 @@
     <a href="https://github.com/dingj-hi/science-class-script#readme">README</a> ·
     <a href="https://github.com/dingj-hi/science-class-script/blob/main/USAGE.md">使用说明</a> ·
     <a href="https://github.com/dingj-hi/science-class-script/blob/main/data/README.md">数据覆盖</a> ·
+    <a href="app/index.html">网页版</a> ·
     MIT License
   </div>
 </div>
