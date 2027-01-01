@@ -1,0 +1,53 @@
+name: 使用反馈 / 试稿反馈
+description: 用过之后觉得哪里不像老师说的话、哪里不对，都写在这里
+title: "[反馈] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢试用！这份反馈会直接决定下一个版本改什么。
+  - type: input
+    id: who
+    attributes:
+      label: 你的身份
+      placeholder: 例如：小学科学老师 / 师范生 / 考编面试 / 教研员
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 用的哪类稿
+      options:
+        - 说课稿
+        - 试讲逐字稿
+        - 常态课逐字稿
+        - 公开课全案
+        - 还没用，只是看看
+  - type: input
+    id: lesson
+    attributes:
+      label: 哪个年级、哪一课
+      placeholder: 例如：三年级上册 水沸腾了
+  - type: textarea
+    id: good
+    attributes:
+      label: 哪部分能直接用
+      placeholder: 越具体越好，例如"导入的追问能直接用"
+  - type: textarea
+    id: bad
+    attributes:
+      label: 哪里不像老师说的话 / 哪里不对
+      placeholder: 例如"学生回答太成熟了，三年级不会这么说""实验数据和课本对不上"
+  - type: dropdown
+    id: pay
+    attributes:
+      label: 如果出付费版（更多课时、定制改稿），你愿意付吗
+      options:
+        - 愿意，按篇付费可以接受
+        - 愿意，学期会员可以接受
+        - 先看看免费版再说
+        - 不会付费
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式（可选，愿意收到版本更新的话）
+      placeholder: 微信 / 邮箱
