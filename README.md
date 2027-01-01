@@ -45,29 +45,47 @@
 
 整个包只有 Markdown 和三个零依赖的 Python 脚本，**无需联网、无需 API Key**。按你的 AI 支持哪种方式，选一档：
 
-### A 档 ｜ 支持「技能 / Skill」机制的客户端
+### 先选一档：老师日常用的话
 
-把整个 `science-class-script/` 文件夹放到对应目录（目录名保持 `science-class-script`）：
+> **用豆包、Kimi、腾讯元宝、DeepSeek 这些聊天型 AI → 看 C 档**（上传文件，十分钟能出稿，教程在 [USAGE.md 第 2 节](USAGE.md#2-用豆包写稿一步步来)）。
+> **想把规则存下来、以后一句话就用 → 看 B 档**（豆包也能做：建一个自己的「智能体」）。
+> **A 档是给愿意折腾目录的工具型客户端准备的**——豆包这类日常聊天型 AI 没有「技能文件夹」这个机制，不用看它。
+
+### A 档 ｜ 能装「技能文件夹」的客户端（工具型为主）
+
+把整个 `science-class-script/` 文件夹放到它的技能目录（目录名保持 `science-class-script`）：
 
 | 客户端 | 放置位置 |
 |---|---|
-| Claude Code | `~/.claude/skills/science-class-script/`（全局）或 `<项目>/.claude/skills/science-class-script/`（单项目） |
+| WorkBuddy 等桌面客户端 | 把 `science-class-script` 放进它的技能目录（如 `~/.workbuddy/skills/science-class-script/`），或在客户端的「技能」设置里添加这个文件夹 |
+| Claude Code / Cursor / Codex 等工具型客户端 | 各自的 skills 目录，例如 `~/.claude/skills/science-class-script/`（全局）或 `<项目>/.claude/skills/science-class-script/`（单项目） |
 | 其它支持 `SKILL.md` 或「Agent Skill」约定的客户端 | 按它的技能目录放置，直接指向本文件夹即可 |
 
-### B 档 ｜ 支持「自定义指令 / 规则文件 / 智能体提示词」的应用
+> **豆包、Kimi、腾讯元宝、DeepSeek、通义千问**等以聊天为主的 AI，目前没有「放一个文件夹就变成技能」这种机制，请直接看下面的 B 档 / C 档，效果一样能出稿。
 
-有两种做法，任选其一：
+### B 档 ｜ 支持「自定义指令 / 智能体 / 知识库」的应用
 
-1. **单文件合集**：把 [`bundle/science-class-script.bundle.md`](bundle/science-class-script.bundle.md)（约 46 KB，规则 + 7 份参考资料全在里面）整份粘贴进「指令 / 系统提示词 / 知识文件」；
+把规则存成你自己的智能体，以后每次打开直接说需求，不必反复上传。两种做法任选其一：
+
+1. **单文件合集**：把 [`bundle/science-class-script.bundle.md`](bundle/science-class-script.bundle.md)（约 49 KB，规则 + 7 份参考资料全在里面）整份贴进「指令 / 系统提示词 / 知识文件」；
 2. **主文件 + 参考资料**：把 `SKILL.md` 的正文（去掉 `---` 前后的 frontmatter）贴进指令区，再把 `references/*.md` 作为知识文件或附件上传。
 
-常见落位：Cursor 的 Rules、Codex 的 `AGENTS.md`、Gemini CLI 的 `GEMINI.md`、ChatGPT 的 Custom GPT Instructions、Cherry Studio / Dify / Coze 等的「智能体提示词 + 知识库」。
+常见落位（界面名称各版本不同，以实际页面为准）：
 
-### C 档 ｜ 只有聊天框的网页 / 手机 AI
+| 应用 | 在哪填 |
+|---|---|
+| **豆包** | 进「智能体」→「创建智能体」→ 把合集贴进**设定 / 角色描述**，把合集和要用的那一课数据卡传进**知识库**；权限选「仅自己可见」 |
+| Kimi、腾讯元宝、通义千问等 | 如果客户端里有「创建智能体 / 助手 / 知识库」入口，做法同豆包；没有就用 C 档 |
+| ChatGPT | Custom GPTs 的 Instructions，或「自定义指令」+ 上传文件作知识 |
+| Cherry Studio / Dify / Coze（扣子）等 | 「智能体提示词 + 知识库」 |
+
+### C 档 ｜ 只有聊天框的网页 / 手机 AI（豆包、Kimi、元宝等，最常用）
 
 新建一个对话，把 `bundle/science-class-script.bundle.md` 作为**附件上传**（或粘贴第一部分的规则），然后直接说需求。没有文件写入和命令行能力的，技能会改用「自检表」人工核对，并在对话里直接输出 Markdown 全文。
 
-> 这一档上下文有限，稿子一长可能被截断：优先用 A / B 档，或让它一次只出一节课。
+拿豆包举例，就三步：打开豆包 → 点回形针把 `science-class-script.bundle.md`（要按教材数据写，再把 `data/lessons/` 里那一课的卡一起）传上去 → 打字「按规则写 1.2《怎样放得更大》的 40 分钟上课逐字稿」。详细到每个按钮的步骤见 [USAGE.md 第 2 节](USAGE.md#2-用豆包写稿一步步来)。
+
+> 这一档每次新对话都要重新传文件，且上下文有限、稿子一长可能被截断：想省事就升级到 B 档（做成豆包智能体），或让它一次只出一节课。
 
 ## 使用方法（零基础分步教程）
 
