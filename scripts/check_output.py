@@ -19,10 +19,11 @@ import re
 import sys
 from pathlib import Path
 
+# 逐字稿 = 有学生的 40 分钟正规课堂（默认稿型）；试讲 = 可选的 10 分钟无生面试稿
 MIN = {
-    "说课": {"teacher_lines": 0, "followup": 2, "student": 0},
-    "试讲": {"teacher_lines": 28, "followup": 3, "student": 4},
-    "常态课": {"teacher_lines": 55, "followup": 5, "student": 6},
+    "说课": {"teacher_lines": 0, "followup": 2, "student": 0, "trans": 0, "minutes": None},
+    "逐字稿": {"teacher_lines": 55, "followup": 5, "student": 6, "trans": 4, "minutes": 40},
+    "试讲": {"teacher_lines": 28, "followup": 3, "student": 4, "trans": 1, "minutes": 10},
 }
 
 BANNED = ["提分", "保过", "包过", "押题", "押中", "绝密", "内部资料"]
@@ -37,11 +38,9 @@ def detect_type(text: str, name: str):
     probe = name + "\n" + text[:600]
     if "说课" in probe and ("评课" not in probe):
         return "说课"
-    if "试讲" in probe or "无生" in probe:
+    if "无生" in probe or "试讲" in probe:
         return "试讲"
-    if "常态课" in probe or "上课流程" in probe:
-        return "常态课"
-    return "试讲"
+    return "逐字稿"
 
 
 def main():
@@ -82,7 +81,7 @@ def main():
         m = re.search(r"(\d+)\s*分钟", text[:500])
         declared = int(m.group(1)) if m else None
 
-    if kind in ("试讲", "常态课"):
+    if kind in ("逐字稿", "试讲"):
         # 以 "## 环节/一、二…" 行中的（X 分钟）为准；其次取 **时间**：X 分钟
         mins = []
         for ln in lines:
@@ -100,8 +99,8 @@ def main():
         if declared is None:
             check(False, "能读到声明时长", "文首【时长】X 分钟")
         else:
-            tol = 0 if kind == "试讲" else 2
-            check(abs(total - declared) <= tol, "环节时长合计 = 声明时长",
+            tol = 0
+            check(abs(total - declared) <= tol, "环节时长合计 = 声明时长（不设容差）",
                   f"环节合计 {total} 分钟 / 声明 {declared} 分钟（明细 {mins}）")
     else:
         # 说课稿：八段式（两种常见命名都认）
@@ -134,9 +133,15 @@ def main():
 
     # 5. 板书 + 过渡 + 安全
     check("板书" in text, "含板书设计")
-    if kind in ("试讲", "常态课"):
-        need_trans = 1 if kind == "试讲" else 2
+    need_trans = th["trans"]
+    if need_trans > 0:
         check(trans >= need_trans, f"含过渡语（≥{need_trans} 处）", f"实际 {trans}")
+    # 5.1 逐字稿 = 有学生的课堂：要有小组/同桌活动，且预设回答里要有说错、教师接住的写法
+    if kind == "逐字稿":
+        group = re.search(r"小组|同桌|前后桌|四人一组|两人一组", text)
+        check(bool(group), "含小组/同桌活动组织（有学生的课堂）", "写明分组、活动指令、巡视、汇报")
+        wrong = re.search(r"错误|片面|说错|不对吧|不对，|不是的", text)
+        check(bool(wrong), "含错误/片面回答的预设（≥1 处）", "预设回答要有学生说错、教师接住的写法")
     if HAZARD.search(text):
         has_safe = any(k in text for k in ["安全", "当心", "烫", "不能", "不要", "注意"])
         check(has_safe, "涉及实验/危险源 → 有安全提示", "需在对应环节内嵌教师提醒语")
@@ -154,6 +159,8 @@ def main():
     # 输出
     n_fail = 0
     print(f"\n== 自检: {p.name}  稿型={kind} ==")
+    if kind == "逐字稿":
+        print("   （逐字稿 = 有学生的 40 分钟正规课堂；10 分钟无生试讲请用「试讲」稿型）")
     for lv, label, detail in results:
         if lv == "FAIL":
             n_fail += 1
