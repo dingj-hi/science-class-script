@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.0 (2027-01-01)
+
+去平台化：技能包不再绑定任何特定 AI 客户端，改成通用形态。
+
+- `SKILL.md` frontmatter 精简为通用字段（`name` / `description` / `version` / `license`），去掉特定客户端才认的 `display-name`、`category`、`allowed-tools`
+- 新增 `scripts/build_bundle.py` 与 `bundle/science-class-script.bundle.md`：把规则与 7 份参考资料打成一个 41 KB 单文件合集，供只支持「指令 / 知识文件」的应用使用
+- `SKILL.md` 第 5 步增加「不能运行命令时改人工自检表」的分支；第 6 步增加纯聊天场景的输出约定
+- `README.md` 重写安装章节为三档接法（技能目录 / 自定义指令与知识文件 / 纯聊天附件），补目录结构
+- `index.html`：去掉平台字样，改为通用介绍，并加「怎么用」入口
+- `.github/ISSUE_TEMPLATE/feedback.yml` 新增「用的哪个 AI 应用」一栏，便于比较跨模型表现
+
 ## v0.2.0 (2027-01-01)
 
 - 新增 `references/textbook-index.md`：录入教科版五年级上册（2026 秋修订）4 单元 28 课目录（单元名、课序、建议课型、核心概念归类），并注明课题名在不同资料中的两种写法
