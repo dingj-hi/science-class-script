@@ -21,6 +21,9 @@
   .live a.btn { display:inline-block; text-decoration:none; color:#16443a; background:#fff; font-weight:700;
                 padding:11px 20px; border-radius:8px; font-size:14.5px; font-family:"Microsoft YaHei",sans-serif; white-space:nowrap; }
   .live a.btn:hover { background:#eaf3ef; }
+  .live .btns { display:flex; flex-direction:column; gap:10px; }
+  .live a.btn.alt { background:#dcece5; color:#123c33; }
+  .live a.btn.alt:hover { background:#fff; }
   .cards { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   .card { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:22px 22px 18px;
           box-shadow:0 2px 10px rgba(0,0,0,.04); display:flex; flex-direction:column; }
@@ -50,17 +53,21 @@
   <header>
     <h1>小学科学 · 说课稿 / 上课逐字稿</h1>
     <p>给小学科学老师的备课技能：说出年级 + 册次 + 课题，拿到能直接开口念的稿子。</p>
-    <p>通用 AI 技能包 v0.6.1 · 任意能读指令或文件的 AI 应用均可使用，不绑定平台</p>
+    <p>通用 AI 技能包 v0.7.0 · 任意能读指令或文件的 AI 应用均可使用，不绑定平台</p>
   </header>
   <div class="rule"></div>
 
   <div class="live">
     <div>
-      <h2>在线网页版 · 打开就能出稿</h2>
-      <p>不用下载、不用安装、不用上传：知识库（28 张数据卡 + 写作规则）就在网页后面，选课 → 点「生成稿件」→ 自动质检。
-      没填 Key 时给你拼好的提示词，复制去豆包就行；填自己的 Key 可在这页直接出稿，Key 只存你的浏览器里。</p>
+      <h2>两种用法 · 都不用上传、不用装环境</h2>
+      <p><b>网页版</b>：浏览器打开就能用，知识库（28 张数据卡 + 写作规则）就在网页后面，选课 → 点「生成稿件」→ 自动质检。
+      没填 Key 时给你拼好的提示词，复制去豆包就行；填自己的 Key 可在这页直接出稿。<br>
+      <b>桌面版（Windows）</b>：下载一个 9 MB 的 exe，双击即用；数据内置、断网可开，启动时自动联网更新内容，Key 存在本机。</p>
     </div>
-    <a class="btn" href="app/index.html">打开网页出稿台 →</a>
+    <div class="btns">
+      <a class="btn" href="app/index.html">打开网页出稿台 →</a>
+      <a class="btn alt" href="download/%E7%A7%91%E5%AD%A6%E5%87%BA%E7%A8%BF%E5%8F%B0.exe">下载 Windows 桌面版（9 MB）</a>
+    </div>
   </div>
 
   <div class="cover">
@@ -120,6 +127,7 @@
     <a href="https://github.com/dingj-hi/science-class-script/blob/main/USAGE.md">使用说明</a> ·
     <a href="https://github.com/dingj-hi/science-class-script/blob/main/data/README.md">数据覆盖</a> ·
     <a href="app/index.html">网页版</a> ·
+    <a href="download/%E7%A7%91%E5%AD%A6%E5%87%BA%E7%A8%BF%E5%8F%B0.exe">桌面版下载</a> ·
     MIT License
   </div>
 </div>

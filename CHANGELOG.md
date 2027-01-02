@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.7.0 (2027-01-02)
+
+**桌面版：下载一个 exe，双击即用；数据内置，内容自动更新。**
+
+- 新增 `desktop/`：`shell.py`（薄壳，约 500 行、仅标准库）、`build.py`（PyInstaller 打包）、`README.md`、`.gitignore`
+  - 启动时解压内置网页 + 数据（28 张卡 + 规则 + 网页快照），起本地服务只监听 `127.0.0.1:8790`（被占用自动往后找；端口被别的程序占时不会「假绑定」——Windows 上已关掉 `allow_reuse_address`）
+  - 后台联网检查更新：比对 `data/manifest.json` 的 `package_version`；版本变了才并发下载（8 → 4 并发、单文件 3 次重试）；版本没变只发 1 个请求；断网/超时静默失败，继续用内置快照或旧缓存
+  - 新增 `/api/shell`、`/api/config`（Key 存在 `%LOCALAPPDATA%\ScienceClassScript\config.json`，不再依赖浏览器存储，换端口也不丢）、`/api/ping`（页面每 8 秒报一次到；窗口关闭 80 秒后进程自动退出）、`/api/sync`
+  - 用 Edge / Chrome 的 `--app` 模式开无地址栏窗口（独立 profile 目录），找不到浏览器退回默认浏览器
+  - 再次双击同一个 exe：检测到已有实例在跑，直接再开一个窗口连到它，不会起第二个服务
+- 新增 `download/科学出稿台.exe`（约 9 MB，Windows 10/11 64 位）
+- `app/index.html`：探测 `/api/shell` —— 在桌面版里显示「桌面版」横幅、页脚显示壳版本/数据版本/最近同步时间、Key 写入本机配置文件并每 8 秒心跳；在网页版里行为完全不变（回退 localStorage）
+- `README.md`：新增「桌面版」一节与「以后能不能脱离 Key 出稿（路线判断）」一节（A 规则拼装引擎 / B 本地小模型 / C 混合）；使用方法表、目录结构、状态说明更新到 v0.7.0
+- `index.html`：首屏「两种用法」区加桌面版下载按钮；版本 0.7.0
+- `USAGE.md`：加「桌面版（Windows）」六步操作说明（含 SmartScreen 提示怎么点、数据存在哪、怎么删干净）
+- `SKILL.md` / `data/manifest.json` / `data/index.html`：版本 0.7.0；`bundle` 重建
+
 ## v0.6.1 (2027-01-02)
 
 **网页版上线：打开网址就能出稿，不用安装、不用上传。**

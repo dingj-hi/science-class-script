@@ -295,7 +295,7 @@
 
   var state = {
     manifest: null, cfg: null, kind: "逐字稿", text: "", busy: false, abort: null,
-    prompt: { system: "", user: "" }, lastLesson: null, view: "render",
+    prompt: { system: "", user: "" }, lastLesson: null, view: "render", shell: null,
     bundle: null, cards: {}, pvTab: "user", promptMode: ""
   };
 
@@ -319,6 +319,11 @@
     });
     state.cfg = cfg;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) { /* 忽略 */ }
+    if (state.shell) {
+      // 桌面版：同时写进本机配置文件（%LOCALAPPDATA%\ScienceClassScript\config.json）
+      fetch("/api/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cfg) })
+        .catch(function(){ /* 文件写失败时还有 localStorage 兜底 */ });
+    }
     return cfg;
   }
 
@@ -579,10 +584,39 @@
   window.SCS = { checkText: checkText, detectType: detectType, buildMessages: buildMessages };
 
   // ---------- 初始化 ----------
+  // ---------- 桌面版（壳程序）探测：/api/shell 只在桌面版里存在 ----------
+  function detectShell(){
+    if (!/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+    return fetch("/api/shell", { cache: "no-store" }).then(function(r){
+      if (!r.ok) return null;
+      return r.json().then(function(j){ return (j && j.shell) ? j : null; }).catch(function(){ return null; });
+    }).catch(function(){ return null; });
+  }
+  var hbStarted = false;
+  function startHeartbeat(){
+    if (hbStarted) return;
+    hbStarted = true;
+    var beat = function(){ fetch("/api/ping", { cache: "no-store" }).catch(function(){}); };
+    beat();
+    setInterval(beat, 8000);
+  }
   function init(){
     loadManifest().then(function(raw){
       state.manifest = manifestView(raw);
-      state.cfg = loadCfg();
+      return detectShell().then(function(sh){
+        state.cfg = loadCfg();
+        if (!sh) return null;
+        state.shell = sh;
+        startHeartbeat();
+        return fetch("/api/config", { cache: "no-store" })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(sc){
+            if (sc && typeof sc === "object") Object.keys(state.cfg).forEach(function(k){
+              if (sc[k] !== undefined && sc[k] !== null && sc[k] !== "") state.cfg[k] = sc[k];
+            });
+          }).catch(function(){});
+      });
+    }).then(function(){
       renderSub(); renderUnits(); renderConfig(); renderFoot(); renderBanner();
     }).catch(function(e){
       $("subline").textContent = "读取知识库失败：" + e.message;
@@ -618,10 +652,15 @@
   }
   function renderBanner(){
     var host = $("bannerHost"), html = "";
-    html += '<div class="banner info">网页版，打开就能用：不用安装、不用登录，知识库（28 张课时数据卡）就在这个网页后面，拼提示词和质检都在你的浏览器里完成，不经过任何服务器。</div>';
+    if (state.shell) {
+      html += '<div class="banner info">桌面版：课程数据与网页已内置在这台电脑，启动时自动联网检查更新（断网也能用本地缓存）；拼提示词和质检都在本机完成，不经过任何服务器。</div>';
+    } else {
+      html += '<div class="banner info">网页版，打开就能用：不用安装、不用登录，知识库（28 张课时数据卡）就在这个网页后面，拼提示词和质检都在你的浏览器里完成，不经过任何服务器。</div>';
+    }
     if (!state.cfg.api_key) {
       html += '<div class="banner nokey">还没填模型 Key：现在点「生成稿件」，会直接给你拼好的提示词，复制去豆包 / Kimi / DeepSeek 都能出稿。<br>' +
-              '想就在这个页面直接出稿：点右上角「模型设置」填一个你自己的 Key（只存在本机浏览器里，不会上传）。</div>';
+              '想就在这个页面直接出稿：点右上角「模型设置」填一个你自己的 Key（' +
+              (state.shell ? '保存在这台电脑的配置文件里，不会上传' : '只存在本机浏览器里，不会上传') + '）。</div>';
     }
     host.innerHTML = html;
   }
@@ -644,7 +683,13 @@
   function renderFoot(){
     var m = state.manifest;
     var ni = (m.not_included || []).join("、");
-    $("foot").innerHTML = "<b>数据范围：</b>" + esc(m.coverage_summary || "") +
+    var shellLine = "";
+    if (state.shell) {
+      shellLine = "<b>桌面版 v" + esc(state.shell.shell_version || "") + "</b> · 数据 v" +
+        esc(state.shell.data_version || m.package_version || "") +
+        (state.shell.synced_at ? " · 最近同步 " + esc(state.shell.synced_at) : " · 当前为内置离线数据") + "<br>";
+    }
+    $("foot").innerHTML = shellLine + "<b>数据范围：</b>" + esc(m.coverage_summary || "") +
       "<br><b>本页不含：</b>" + esc(ni) +
       "<br>知识库来自开源包 <code>data/lessons/</code>（28 张课时数据卡）；稿件由大模型按数据卡 + 规则生成，请老师核对实验细节后使用。" +
       "<br><a href=\"../index.html\">项目首页</a> · <a href=\"../USAGE.md\">使用说明</a> · <a href=\"../data/index.html\">数据覆盖</a> · <a href=\"../README.md\">README</a>";
