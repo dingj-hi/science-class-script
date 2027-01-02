@@ -430,6 +430,8 @@
   // ---------- 桌面版（壳程序）探测：/api/shell 只在桌面版里存在 ----------
   function detectShell(){
     if (!/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+    // 桌面版只监听 127.0.0.1 / localhost；线上静态站不用去探测（避免控制台 404）
+    if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return Promise.resolve(null);
     return fetch("/api/shell", { cache: "no-store" }).then(function(r){
       if (!r.ok) return null;
       return r.json().then(function(j){ return (j && j.shell) ? j : null; }).catch(function(){ return null; });
