@@ -24,6 +24,7 @@ def stage_webroot() -> None:
         shutil.rmtree(STAGE)
     (STAGE / "app").mkdir(parents=True)
     shutil.copy2(REPO / "app" / "index.html", STAGE / "app" / "index.html")
+    shutil.copy2(REPO / "app" / "engine.js", STAGE / "app" / "engine.js")
     shutil.copytree(REPO / "data", STAGE / "data",
                     ignore=shutil.ignore_patterns("*.orig", ".gitkeep"))
     shutil.copytree(REPO / "bundle", STAGE / "bundle")

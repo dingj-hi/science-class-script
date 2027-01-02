@@ -31,10 +31,11 @@ from pathlib import Path
 
 APP_NAME = "小学科学出稿台"
 APP_ID = "science-class-script-desktop"
-SHELL_VERSION = "1.0.0"
+SHELL_VERSION = "1.1.0"
 REMOTE_BASE = "https://dingj-hi.github.io/science-class-script/"
 SYNC_FILES = [
     "app/index.html",
+    "app/engine.js",
     "data/manifest.json",
     "bundle/science-class-script.bundle.md",
 ]
@@ -133,6 +134,7 @@ def sync(verbose: bool = True, force: bool = False) -> dict:
             # 版本没变、且上次同步的网页还在 → 不用重复下载
             if (not force and version and st.get("version") == version
                     and (SITE_DIR / "app" / "index.html").is_file()
+                    and (SITE_DIR / "app" / "engine.js").is_file()
                     and (SITE_DIR / "bundle" / "science-class-script.bundle.md").is_file()):
                 st["synced_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
                 save_state(st)
@@ -152,12 +154,15 @@ def sync(verbose: bool = True, force: bool = False) -> dict:
                     raise RuntimeError("课时路径异常：" + str(rel))
 
             # 并发取回全部文件并校验，再一起落盘（避免半截更新把数据弄坏）
-            todo = ["app/index.html", "bundle/science-class-script.bundle.md"] + lessons
+            todo = ["app/index.html", "app/engine.js", "bundle/science-class-script.bundle.md"] + lessons
             with ThreadPoolExecutor(max_workers=4) as pool:
                 got = dict(zip(todo, pool.map(_fetch_retry, todo)))
             page = got["app/index.html"]
             if len(page) < 10000 or b"SCS" not in page:
                 raise RuntimeError("网页内容校验失败")
+            eng = got["app/engine.js"]
+            if len(eng) < 8000 or b"SCSAssemble" not in eng:
+                raise RuntimeError("规则引擎校验失败")
             if len(got["bundle/science-class-script.bundle.md"]) < 20000:
                 raise RuntimeError("规则合集校验失败")
 
