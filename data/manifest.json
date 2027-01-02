@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "package_version": "0.8.0",
-  "updated": "2027-01-02",
+  "package_version": "0.9.0",
+  "updated": "2027-01-03",
   "coverage_summary": "仅收录教科版小学科学 五年级上册（2024年审定，2026秋修订）：4 单元 28 课。其他年级/册次/版本均未收录。",
   "editions": [
     {
@@ -71,7 +71,17 @@
           "unit": 1,
           "file": "data/lessons/1.1-研究放大镜.md",
           "knowledge_points": 7,
-          "chars": 3897
+          "chars": 3897,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.1-研究放大镜-上课逐字稿.md",
+              "chars": 7056
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.1-研究放大镜-说课稿.md",
+              "chars": 6658
+            }
+          }
         },
         {
           "id": "1.2",
@@ -79,7 +89,17 @@
           "unit": 1,
           "file": "data/lessons/1.2-怎样放得更大.md",
           "knowledge_points": 7,
-          "chars": 3656
+          "chars": 3656,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.2-怎样放得更大-上课逐字稿.md",
+              "chars": 9221
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.2-怎样放得更大-说课稿.md",
+              "chars": 4992
+            }
+          }
         },
         {
           "id": "1.3",
@@ -87,7 +107,17 @@
           "unit": 1,
           "file": "data/lessons/1.3-用简易显微镜观察.md",
           "knowledge_points": 7,
-          "chars": 4110
+          "chars": 4110,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.3-用简易显微镜观察-上课逐字稿.md",
+              "chars": 7752
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.3-用简易显微镜观察-说课稿.md",
+              "chars": 4218
+            }
+          }
         },
         {
           "id": "1.4",
@@ -95,7 +125,17 @@
           "unit": 1,
           "file": "data/lessons/1.4-用光学显微镜观察.md",
           "knowledge_points": 7,
-          "chars": 3804
+          "chars": 3804,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.4-用光学显微镜观察-上课逐字稿.md",
+              "chars": 7722
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.4-用光学显微镜观察-说课稿.md",
+              "chars": 3974
+            }
+          }
         },
         {
           "id": "1.5",
@@ -103,7 +143,17 @@
           "unit": 1,
           "file": "data/lessons/1.5-观察细胞.md",
           "knowledge_points": 7,
-          "chars": 3665
+          "chars": 3665,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.5-观察细胞-上课逐字稿.md",
+              "chars": 7288
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.5-观察细胞-说课稿.md",
+              "chars": 3917
+            }
+          }
         },
         {
           "id": "1.6",
@@ -111,7 +161,17 @@
           "unit": 1,
           "file": "data/lessons/1.6-观察水中的微小生物.md",
           "knowledge_points": 7,
-          "chars": 3891
+          "chars": 3891,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.6-观察水中的微小生物-上课逐字稿.md",
+              "chars": 7439
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.6-观察水中的微小生物-说课稿.md",
+              "chars": 3776
+            }
+          }
         },
         {
           "id": "1.7",
@@ -119,7 +179,17 @@
           "unit": 1,
           "file": "data/lessons/1.7-微生物与人类.md",
           "knowledge_points": 7,
-          "chars": 3672
+          "chars": 3672,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上1.7-微生物与人类-上课逐字稿.md",
+              "chars": 7146
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上1.7-微生物与人类-说课稿.md",
+              "chars": 3628
+            }
+          }
         },
         {
           "id": "2.1",
@@ -127,7 +197,17 @@
           "unit": 2,
           "file": "data/lessons/2.1-各种各样的工具.md",
           "knowledge_points": 7,
-          "chars": 3677
+          "chars": 3677,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.1-各种各样的工具-上课逐字稿.md",
+              "chars": 6787
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.1-各种各样的工具-说课稿.md",
+              "chars": 3690
+            }
+          }
         },
         {
           "id": "2.2",
@@ -135,7 +215,17 @@
           "unit": 2,
           "file": "data/lessons/2.2-独轮车省力的秘密.md",
           "knowledge_points": 7,
-          "chars": 3886
+          "chars": 3886,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.2-独轮车省力的秘密-上课逐字稿.md",
+              "chars": 6961
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.2-独轮车省力的秘密-说课稿.md",
+              "chars": 3590
+            }
+          }
         },
         {
           "id": "2.3",
@@ -143,7 +233,17 @@
           "unit": 2,
           "file": "data/lessons/2.3-制作独轮车.md",
           "knowledge_points": 7,
-          "chars": 4232
+          "chars": 4232,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.3-制作独轮车-上课逐字稿.md",
+              "chars": 7594
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.3-制作独轮车-说课稿.md",
+              "chars": 3778
+            }
+          }
         },
         {
           "id": "2.4",
@@ -151,7 +251,17 @@
           "unit": 2,
           "file": "data/lessons/2.4-巧用斜面.md",
           "knowledge_points": 7,
-          "chars": 3916
+          "chars": 3916,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.4-巧用斜面-上课逐字稿.md",
+              "chars": 7160
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.4-巧用斜面-说课稿.md",
+              "chars": 3397
+            }
+          }
         },
         {
           "id": "2.5",
@@ -159,7 +269,17 @@
           "unit": 2,
           "file": "data/lessons/2.5-妙用滑轮.md",
           "knowledge_points": 7,
-          "chars": 3436
+          "chars": 3436,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.5-妙用滑轮-上课逐字稿.md",
+              "chars": 6708
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.5-妙用滑轮-说课稿.md",
+              "chars": 3416
+            }
+          }
         },
         {
           "id": "2.6",
@@ -167,7 +287,17 @@
           "unit": 2,
           "file": "data/lessons/2.6-给小车安装方向盘.md",
           "knowledge_points": 7,
-          "chars": 3566
+          "chars": 3566,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.6-给小车安装方向盘-上课逐字稿.md",
+              "chars": 6728
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.6-给小车安装方向盘-说课稿.md",
+              "chars": 3508
+            }
+          }
         },
         {
           "id": "2.7",
@@ -175,7 +305,17 @@
           "unit": 2,
           "file": "data/lessons/2.7-社会发展与工具和技术.md",
           "knowledge_points": 7,
-          "chars": 4088
+          "chars": 4088,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上2.7-社会发展与工具和技术-上课逐字稿.md",
+              "chars": 7430
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上2.7-社会发展与工具和技术-说课稿.md",
+              "chars": 4068
+            }
+          }
         },
         {
           "id": "3.1",
@@ -183,7 +323,17 @@
           "unit": 3,
           "file": "data/lessons/3.1-拆解我的小车模型.md",
           "knowledge_points": 7,
-          "chars": 3468
+          "chars": 3468,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.1-拆解我的小车模型-上课逐字稿.md",
+              "chars": 7236
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.1-拆解我的小车模型-说课稿.md",
+              "chars": 3844
+            }
+          }
         },
         {
           "id": "3.2",
@@ -191,7 +341,17 @@
           "unit": 3,
           "file": "data/lessons/3.2-用重物驱动小车.md",
           "knowledge_points": 7,
-          "chars": 3531
+          "chars": 3531,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.2-用重物驱动小车-上课逐字稿.md",
+              "chars": 6967
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.2-用重物驱动小车-说课稿.md",
+              "chars": 3919
+            }
+          }
         },
         {
           "id": "3.3",
@@ -199,7 +359,17 @@
           "unit": 3,
           "file": "data/lessons/3.3-用弹力驱动小车.md",
           "knowledge_points": 7,
-          "chars": 3708
+          "chars": 3708,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.3-用弹力驱动小车-上课逐字稿.md",
+              "chars": 6709
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.3-用弹力驱动小车-说课稿.md",
+              "chars": 3855
+            }
+          }
         },
         {
           "id": "3.4",
@@ -207,7 +377,17 @@
           "unit": 3,
           "file": "data/lessons/3.4-测量力的大小.md",
           "knowledge_points": 7,
-          "chars": 3490
+          "chars": 3490,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.4-测量力的大小-上课逐字稿.md",
+              "chars": 6597
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.4-测量力的大小-说课稿.md",
+              "chars": 3863
+            }
+          }
         },
         {
           "id": "3.5",
@@ -215,7 +395,17 @@
           "unit": 3,
           "file": "data/lessons/3.5-摩擦力的比较.md",
           "knowledge_points": 7,
-          "chars": 3546
+          "chars": 3546,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.5-摩擦力的比较-上课逐字稿.md",
+              "chars": 6498
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.5-摩擦力的比较-说课稿.md",
+              "chars": 3672
+            }
+          }
         },
         {
           "id": "3.6",
@@ -223,7 +413,17 @@
           "unit": 3,
           "file": "data/lessons/3.6-制作“月球小车”.md",
           "knowledge_points": 7,
-          "chars": 4036
+          "chars": 4036,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.6-制作“月球小车”-上课逐字稿.md",
+              "chars": 7105
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.6-制作“月球小车”-说课稿.md",
+              "chars": 3865
+            }
+          }
         },
         {
           "id": "3.7",
@@ -231,7 +431,17 @@
           "unit": 3,
           "file": "data/lessons/3.7-评价“月球小车”.md",
           "knowledge_points": 7,
-          "chars": 3561
+          "chars": 3561,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上3.7-评价“月球小车”-上课逐字稿.md",
+              "chars": 6434
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上3.7-评价“月球小车”-说课稿.md",
+              "chars": 3830
+            }
+          }
         },
         {
           "id": "4.1",
@@ -239,7 +449,17 @@
           "unit": 4,
           "file": "data/lessons/4.1-地球的表面.md",
           "knowledge_points": 7,
-          "chars": 3776
+          "chars": 3776,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.1-地球的表面-上课逐字稿.md",
+              "chars": 6680
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.1-地球的表面-说课稿.md",
+              "chars": 3630
+            }
+          }
         },
         {
           "id": "4.2",
@@ -247,7 +467,17 @@
           "unit": 4,
           "file": "data/lessons/4.2-火山喷发对地表的作用.md",
           "knowledge_points": 7,
-          "chars": 4079
+          "chars": 4079,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.2-火山喷发对地表的作用-上课逐字稿.md",
+              "chars": 6734
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.2-火山喷发对地表的作用-说课稿.md",
+              "chars": 3617
+            }
+          }
         },
         {
           "id": "4.3",
@@ -255,7 +485,17 @@
           "unit": 4,
           "file": "data/lessons/4.3-地震对地表的作用.md",
           "knowledge_points": 7,
-          "chars": 3700
+          "chars": 3700,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.3-地震对地表的作用-上课逐字稿.md",
+              "chars": 6393
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.3-地震对地表的作用-说课稿.md",
+              "chars": 3460
+            }
+          }
         },
         {
           "id": "4.4",
@@ -263,7 +503,17 @@
           "unit": 4,
           "file": "data/lessons/4.4-地球表面的岩石.md",
           "knowledge_points": 7,
-          "chars": 3480
+          "chars": 3480,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.4-地球表面的岩石-上课逐字稿.md",
+              "chars": 6286
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.4-地球表面的岩石-说课稿.md",
+              "chars": 3480
+            }
+          }
         },
         {
           "id": "4.5",
@@ -271,7 +521,17 @@
           "unit": 4,
           "file": "data/lessons/4.5-岩石的类别与变化.md",
           "knowledge_points": 7,
-          "chars": 3566
+          "chars": 3566,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.5-岩石的类别与变化-上课逐字稿.md",
+              "chars": 6093
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.5-岩石的类别与变化-说课稿.md",
+              "chars": 3538
+            }
+          }
         },
         {
           "id": "4.6",
@@ -279,7 +539,17 @@
           "unit": 4,
           "file": "data/lessons/4.6-水对地表的作用.md",
           "knowledge_points": 7,
-          "chars": 3789
+          "chars": 3789,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.6-水对地表的作用-上课逐字稿.md",
+              "chars": 6175
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.6-水对地表的作用-说课稿.md",
+              "chars": 3567
+            }
+          }
         },
         {
           "id": "4.7",
@@ -287,7 +557,17 @@
           "unit": 4,
           "file": "data/lessons/4.7-风对地表的作用.md",
           "knowledge_points": 7,
-          "chars": 3526
+          "chars": 3526,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五上4.7-风对地表的作用-上课逐字稿.md",
+              "chars": 6164
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五上4.7-风对地表的作用-说课稿.md",
+              "chars": 3455
+            }
+          }
         }
       ],
       "extra_files": {
@@ -324,5 +604,7 @@
   },
   "source": "2026秋教科版五上教师资料包：教学工作计划及进度表 / 全册知识点整理 / 28课时教学设计 / 课时作业",
   "usage_boundary": "仅供教师个人备课与教研使用，不得转售或作为商品内容二次分发",
-  "total_knowledge_points": 196
+  "total_knowledge_points": 196,
+  "manuscripts_total": 56,
+  "notes": "v0.9.0：内置 28 课 × 2 篇（上课逐字稿 / 说课稿）AI 原创现成稿，网页版与桌面版直接用，无需填 Key、不调用模型。"
 }

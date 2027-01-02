@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.9.0 (2027-01-03)
+
+**56 篇现成稿内置：网页版与桌面版打开即读，去掉模型设置与 AI 写稿入口。**
+
+- 新增 `data/manuscripts/`：**28 课 × 2 篇 = 56 个 `.md`**（每课 1 篇「上课逐字稿」+ 1 篇「说课稿」）
+  - 文件名 `五上{课号}-{课题}-上课逐字稿.md` / `…-说课稿.md`，与网页下载的 `.md` 同名
+  - 逐字稿：40 分钟五环节（环节合计 = 40）、师原话 ≥ 55 句、追问 ≥ 5 处、预设回答 ≥ 6 处（含错误/片面回答）、过渡语 ≥ 4 处、小组活动、命中危险源时有安全提示、稿末「来源说明」
+  - 说课稿：八段式（教材 / 学情 / 目标 / 重难点 / 教法学法 / 教学过程 / 板书 / 评价设计）+ 每段「设计意图」+ 追问 ≥ 2 处
+  - 全部 56 篇通过 `scripts/check_output.py` 自检（56/56）
+- `data/manifest.json`：`package_version` 0.9.0、`updated` 2027-01-03；每课新增 `manuscripts: {逐字稿: {file, chars}, 说课稿: {file, chars}}`；顶层新增 `manuscripts_total: 56` 与 `notes`
+- `app/index.html` 改版（纯静态、零外链不变）：
+  - **删去**：右上角「模型设置」与设置面板（`#cfgToggle` / `#cfgPanel` / `PROVIDERS` / `loadCfg` / `saveCfg` / `renderConfig`）、「出稿方式」（离线拼装 / AI 写稿）切换、「补充要求」、「提示词」页签、`streamModel` / `showNoKey` / `guardEngine` / `buildMessages` / `preparePrompt`，不再读取或存储任何 Key
+  - **改为**：按 `lesson.manuscripts[kind].file` 直接 `fetch` 现成稿 → 排版预览 / 原文 → 自动质检（规则不变，18 项）；选课或切稿型自动加载；保留「看这一课的数据卡」、复制全文、下载 `.md`、打印 / 存 PDF
+  - 横幅 / 页脚 / 状态栏文案改为「28 课 × 2 篇 = 56 篇内置现成稿，无需 Key、不调用模型」
+- `desktop/shell.py` 壳版本 **1.2.0**：
+  - `sync()` 的下载列表加入 manifest 里每课的 `manuscripts` 两个文件（共 56 篇），路径校验（`data/manuscripts/` 前缀 + 无 `..`）与内容校验（≥ 800 字节且含 `【课题】`）；版本未变时的跳过判断也检查 56 篇是否都在本机缓存
+  - 移除 `/api/config`（GET / POST）与 `config.json`；`/api/shell` 增加 `manuscripts_total`、去掉 `config_path`
+  - 校验通过的网页门槛从 10000 字节改为 8000（新页面更精简）
+- `download/科学出稿台.exe` 重新打包（壳 1.2.0 · 数据 v0.9.0 · 约 9.2 MB）：**内置 56 篇现成稿 + 28 张数据卡，下载即用、断网可用**
+- 文档：`README.md`（新增「现成稿库」一节、重写网页版 / 桌面版 / 路线三节）、`USAGE.md`、`SKILL.md`、`index.html`、`data/index.html`（追加 56 篇现成稿清单）、`desktop/README.md` 同步更新；`bundle/science-class-script.bundle.md` 重建
+
 ## v0.8.0 (2027-01-02)
 
 **路线 A 落地：内置规则拼装引擎，不填 Key、不联网也能直出整篇稿。**

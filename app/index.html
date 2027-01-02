@@ -24,15 +24,9 @@
   h1{font-size:25px;margin:0 0 4px;letter-spacing:.5px;}
   .sub{color:var(--muted);font-size:13px;margin:0;}
   .sub b{color:var(--accent-ink);font-weight:600;}
-  .hd-btn{
-    font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:var(--accent-ink);background:var(--paper);
-    border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;
-  }
-  .hd-btn:hover{border-color:var(--accent);background:var(--accent-soft);}
   .rule{height:1px;background:var(--line);margin:14px 0 18px;}
 
   .banner{border-radius:8px;padding:11px 14px;font-size:13px;margin-bottom:14px;font-family:"Microsoft YaHei",sans-serif;}
-  .banner.nokey{background:var(--warm);border-left:3px solid #c9a227;color:#5a4b18;}
   .banner.info{background:var(--accent-soft);border-left:3px solid var(--accent);color:#25473e;}
   .banner a{color:inherit;}
 
@@ -40,23 +34,21 @@
   .card + .card{margin-top:16px;}
   .row{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;align-items:center;}
   .row label{font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);}
-  select,textarea,input[type=text],input[type=password]{
+  select{
     font-family:"Microsoft YaHei",sans-serif;font-size:14px;color:var(--ink);background:#fff;
     border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;outline:none;
   }
-  select:focus,textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);}
-  textarea{resize:vertical;min-height:64px;line-height:1.6;}
+  select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);}
   .inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
   .inline select{width:auto;min-width:150px;flex:1 1 150px;}
   .kinds{display:flex;gap:8px;flex-wrap:wrap;}
-  .kind-btn,.mode-btn{
+  .kind-btn{
     font-family:"Microsoft YaHei",sans-serif;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);
     border-radius:8px;padding:8px 14px;cursor:pointer;line-height:1.4;text-align:left;
   }
-  .kind-btn small,.mode-btn small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
-  .kind-btn.on,.mode-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
-  .kind-btn.on small,.mode-btn.on small{color:#2f6b5b;}
-  .mode-btn[disabled]{opacity:.55;cursor:not-allowed;}
+  .kind-btn small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .kind-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
+  .kind-btn.on small{color:#2f6b5b;}
   .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;}
   .primary{
     font-family:"Microsoft YaHei",sans-serif;font-size:15px;font-weight:600;color:#fff;background:var(--accent);
@@ -72,6 +64,7 @@
   .ghost[disabled]{color:#b3b3b3;border-color:#eee;cursor:not-allowed;}
   .status{font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);}
   .status b{color:var(--accent-ink);}
+  .hint{font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.75;}
 
   .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-4px -4px 12px;flex-wrap:wrap;}
   .tab{
@@ -126,16 +119,9 @@
   .qmeta{margin-top:14px;font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);background:var(--warm);border-radius:8px;padding:10px 14px;}
   .qmeta b{color:var(--ink);}
 
-  .prompt-hint{font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:#5a4b18;background:var(--warm);border-left:3px solid #c9a227;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:12px;}
-  .prompt-box{max-height:56vh;overflow:auto;background:#fbfaf5;border:1px solid var(--line);border-radius:8px;padding:12px;}
-  .prompt-box pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:Consolas,"Courier New","Microsoft YaHei",monospace;font-size:13px;line-height:1.7;}
-
   .panel{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;margin-top:16px;}
   .panel h3{font-size:15px;margin:0 0 10px;font-family:"Microsoft YaHei",sans-serif;font-weight:600;}
   .panel .close{float:right;font-size:12.5px;color:var(--muted);cursor:pointer;border:0;background:none;font-family:"Microsoft YaHei",sans-serif;}
-  .cfg-grid{display:grid;grid-template-columns:120px 1fr;gap:9px 12px;align-items:center;font-family:"Microsoft YaHei",sans-serif;font-size:13px;}
-  .cfg-grid label{color:var(--muted);}
-  .cfg-note{font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7;}
   footer{margin-top:22px;font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--muted);line-height:1.9;}
   footer a{color:var(--accent);}
   @media (max-width:720px){
@@ -151,9 +137,8 @@
   <header>
     <div>
       <h1>小学科学 · 网页出稿台</h1>
-      <p class="sub" id="subline">正在读取知识库…</p>
+      <p class="sub" id="subline">正在读取现成稿目录…</p>
     </div>
-    <button class="hd-btn" id="cfgToggle">模型设置</button>
   </header>
   <div class="rule"></div>
 
@@ -175,29 +160,17 @@
         <button class="kind-btn" data-kind="说课稿">说课稿<small>8–10 分钟说课 · 八段式</small></button>
       </div>
     </div>
-    <div class="row" style="margin-top:12px;">
-      <label>出稿方式</label>
-      <div class="kinds" id="modes">
-        <button class="mode-btn on" data-mode="engine">离线拼装<small>规则引擎本地拼装 · 不用 Key · 几秒出稿 · 不花钱</small></button>
-        <button class="mode-btn" data-mode="ai">AI 写稿<small>用你的 Key 调大模型 · 措辞更自然 · 会吸收补充要求</small></button>
-      </div>
-    </div>
-    <div class="row" style="margin-top:12px;">
-      <label>补充要求</label>
-      <textarea id="extra" placeholder="可留空。例如：班级 42 人、器材只有 4 台显微镜；学生基础一般；要突出列文虎克的史料…"></textarea>
-    </div>
     <div class="actions">
-      <button class="primary" id="genBtn">离线出稿</button>
-      <button class="ghost" id="stopBtn" disabled>停止</button>
-      <span class="status" id="status">选好课，点「离线出稿」——不用 Key、不花钱；想更自然可切「AI 写稿」</span>
+      <button class="primary" id="genBtn">打开现成稿</button>
+      <span class="status" id="status">选好课和稿型，稿子会自动打开</span>
     </div>
+    <p class="hint">每一课都备好了 <b>2 篇现成稿</b>：1 篇「上课逐字稿」（40 分钟有学生的课堂，含师原话、预设回答、追问、过渡语）+ 1 篇「说课稿」（八段式）。全部是提前写好的原创稿、内置在网页里，点开即读，不填 Key、不调用模型；可一键复制、下载 .md 或打印 / 存 PDF。</p>
   </div>
 
   <div class="card">
     <div class="tabs">
       <button class="tab on" data-tab="doc">稿件</button>
       <button class="tab" data-tab="check">质检结果<span class="dot" id="checkDot"></span></button>
-      <button class="tab" data-tab="prompt">提示词</button>
     </div>
 
     <div id="pane-doc">
@@ -213,44 +186,15 @@
       </div>
       <div class="doc" id="doc">
         <div class="placeholder">
-          <div class="big">还没有稿子</div>
-          在上面选一节课 → 点「离线出稿」（不用 Key）或切「AI 写稿」，稿子会出现在这里，同时自动跑一遍质检。
+          <div class="big">还没有打开稿子</div>
+          在上面选一节课和稿型，现成稿会出现在这里，同时自动跑一遍质检。
         </div>
       </div>
     </div>
 
     <div id="pane-check" style="display:none;">
-      <div class="placeholder" id="checkEmpty">出稿后，这里会列出每一项质检是否通过。</div>
+      <div class="placeholder" id="checkEmpty">稿子打开后，这里会列出每一项质检是否通过。</div>
       <div id="checkBody" style="display:none;"></div>
-    </div>
-
-    <div id="pane-prompt" style="display:none;">
-      <div class="prompt-hint" id="promptHint" style="display:none;"></div>
-      <div class="out-toolbar">
-        <span class="toggle">
-          <button id="pvUser" class="on">发给模型的要求</button>
-          <button id="pvSystem">规则（系统提示词）</button>
-        </span>
-        <span class="spacer"></span>
-        <button class="ghost" id="copyPrompt" disabled>复制这段</button>
-      </div>
-      <div class="prompt-box"><pre id="promptText">点「生成稿件」后，这里会显示拼好的提示词（知识库里的那一课数据卡已经拼在里面）。</pre></div>
-    </div>
-  </div>
-
-  <div class="panel" id="cfgPanel" style="display:none;">
-    <button class="close" id="cfgClose">收起</button>
-    <h3>模型设置（只存在这台电脑的浏览器里，不会上传）</h3>
-    <div class="cfg-grid">
-      <label>服务商</label><select id="cfgProvider"></select>
-      <label>接口地址</label><input type="text" id="cfgBase" placeholder="https://api.deepseek.com">
-      <label>模型名</label><input type="text" id="cfgModel" placeholder="deepseek-chat">
-      <label>API Key</label><input type="password" id="cfgKey" placeholder="粘贴你的 Key；留空 = 不改动已保存的">
-      <label></label><div><button class="ghost" id="cfgSave">保存设置</button> <span class="status" id="cfgMsg"></span></div>
-    </div>
-    <div class="cfg-note">
-      这个网页没有后台服务器：Key 只保存在你这台电脑、这个浏览器的本地存储里，不会发给本网页，也不会写进网页源码；换电脑或清理浏览器数据后需要重填。<br>
-      还没有 Key？DeepSeek 开放平台充 10 元就够写很多篇；不填也能用——点「生成」会给你拼好的提示词，复制去豆包 / Kimi 一样出稿。
     </div>
   </div>
 
@@ -263,78 +207,15 @@
   <footer id="foot"></footer>
 </div>
 
-<script src="engine.js"></script>
 <script>
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var STORE_KEY = "scs_cfg_v1";
-
-  var PROVIDERS = {
-    deepseek: { label: "DeepSeek", base_url: "https://api.deepseek.com", model: "deepseek-chat" },
-    doubao:   { label: "豆包（火山方舟）", base_url: "https://ark.cn-beijing.volces.com/api/v3", model: "" },
-    qwen:     { label: "通义千问（百炼）", base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus" },
-    openai:   { label: "OpenAI", base_url: "https://api.openai.com/v1", model: "gpt-4o-mini" },
-    custom:   { label: "自定义（OpenAI 兼容）", base_url: "", model: "" }
-  };
-
-  var KIND_SPEC = {
-    "逐字稿": {
-      name: "上课逐字稿",
-      brief: "40 分钟有学生的正规课堂：有一句一句的教师原话「师：」、预设学生回答、追问、过渡语、小组活动与安全提醒",
-      rules: [
-        "环节标题写成 `## 一、环节名（N 分钟）`，全课各环节分钟数相加必须恰好等于 40 分钟（不设容差）",
-        "「师：」开头的教师原话不少于 60 句；「追问」不少于 6 处；预设学生回答不少于 10 处（其中至少 2 处是学生说错/片面，老师接住并纠正）",
-        "至少 1 处小组/同桌活动：写清分组方式、活动指令、时长、巡视话术、汇报与追问",
-        "「过渡语」每个环节收尾 1 句（合计不少于 4 处）",
-        "按 190–220 字/分钟的口算说话量控制篇幅，全稿约 6900–7600 字"
-      ]
-    },
-    "说课稿": {
-      name: "说课稿",
-      brief: "8–10 分钟说课，八段式（教材分析 / 学情分析 / 教学目标 / 重难点 / 教法学法 / 教学过程 / 板书设计 / 评价设计）",
-      rules: [
-        "八个板块齐全，每个板块内写「设计意图」说清为什么这样设计",
-        "教学过程按环节写清活动与理由（分钟数与 40 分钟课堂对应，但说课本身是 8–10 分钟）",
-        "评价设计写清「评什么、怎么评、证据从哪来」",
-        "全稿约 6200–7000 字"
-      ]
-    }
-  };
 
   var state = {
-    manifest: null, cfg: null, kind: "逐字稿", mode: "engine", text: "", busy: false, abort: null,
-    prompt: { system: "", user: "" }, lastLesson: null, view: "render", shell: null,
-    bundle: null, cards: {}, pvTab: "user", promptMode: ""
+    manifest: null, kind: "逐字稿", text: "", lastLesson: null, view: "render", shell: null,
+    cards: {}, loading: false, loadSeq: 0
   };
-
-  // ---------- 配置（本机浏览器） ----------
-  function defaultCfg(){
-    return { provider: "deepseek", base_url: PROVIDERS.deepseek.base_url, model: PROVIDERS.deepseek.model, api_key: "", temperature: 0.7, max_tokens: 8192 };
-  }
-  function loadCfg(){
-    var cfg = defaultCfg();
-    try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (raw) { var j = JSON.parse(raw); Object.keys(cfg).forEach(function(k){ if (j[k] !== undefined && j[k] !== null) cfg[k] = j[k]; }); }
-    } catch (e) { /* 浏览器禁用本地存储时退回默认值 */ }
-    return cfg;
-  }
-  function saveCfg(patch){
-    var cfg = state.cfg || loadCfg();
-    Object.keys(patch).forEach(function(k){
-      if (k === "api_key" && patch[k] === "") { cfg.api_key = ""; return; }
-      if (patch[k] !== undefined && patch[k] !== null && patch[k] !== "") cfg[k] = patch[k];
-    });
-    state.cfg = cfg;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) { /* 忽略 */ }
-    if (state.shell) {
-      // 桌面版：同时写进本机配置文件（%LOCALAPPDATA%\ScienceClassScript\config.json）
-      fetch("/api/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cfg) })
-        .catch(function(){ /* 文件写失败时还有 localStorage 兜底 */ });
-    }
-    return cfg;
-  }
 
   // ---------- 通用 ----------
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
@@ -395,14 +276,13 @@
   }
   function setStatus(html){ $("status").innerHTML = html; }
 
-  // ---------- 知识库（与网页同源的静态文件） ----------
+  // ---------- 现成稿库（与网页同源的静态文件） ----------
   function encPath(p){
     return p.split("/").map(function(seg){ return encodeURIComponent(seg); }).join("/");
   }
   function fetchText(url){
     return fetch(url, { cache: "no-cache" }).then(function(r){
       if (!r.ok) throw new Error("读取失败 " + r.status + "：" + url);
-      // 统一换行符为 LF，保证拼出的提示词与本地脚本版逐字一致
       return r.text().then(function(t){ return t.replace(/\r\n?/g, "\n"); });
     });
   }
@@ -413,64 +293,20 @@
     if (state.cards[lesson.id]) return Promise.resolve(state.cards[lesson.id]);
     return fetchText("../" + encPath(lesson.file)).then(function(t){ state.cards[lesson.id] = t; return t; });
   }
-  function loadBundle(){
-    if (state.bundle) return Promise.resolve(state.bundle);
-    return fetchText("../bundle/science-class-script.bundle.md").then(function(t){ state.bundle = t; return t; });
-  }
 
   function manifestView(m){
     var ed = m.editions[0];
+    var total = 0;
+    var lessons = ed.lessons.map(function(x){
+      var ms = x.manuscripts || {};
+      Object.keys(ms).forEach(function(k){ if (ms[k] && ms[k].file) total++; });
+      return { id: x.id, title: x.title, unit: x.unit, file: x.file, knowledge_points: x.knowledge_points, chars: x.chars, manuscripts: ms };
+    });
     return {
       package_version: m.package_version, updated: m.updated, coverage_summary: m.coverage_summary,
-      not_included: ed.not_included || [], units: ed.units,
-      lessons: ed.lessons.map(function(x){
-        return { id: x.id, title: x.title, unit: x.unit, file: x.file, knowledge_points: x.knowledge_points, chars: x.chars };
-      })
+      not_included: ed.not_included || [], units: ed.units, lessons: lessons,
+      manuscripts_total: total
     };
-  }
-
-  function buildMessages(lesson, kind, extra, bundle, card){
-    var m = state.manifest, unit_no = lesson.unit;
-    var unit = (m.units.filter(function(u){ return u.no === unit_no; })[0]) || { name: "", lesson_ids: [] };
-    var idx = unit.lesson_ids.indexOf(lesson.id) + 1 || 1;
-    var num_cn = unit_no >= 1 && unit_no <= 4 ? "一二三四".charAt(unit_no - 1) : String(unit_no);
-
-    var system = bundle +
-      "\n\n---\n\n## 网页后台附加约定\n" +
-      "你正在网页后台被调用：用户已在下拉框里选了课题与稿型，知识库里的课时数据卡也在下面。\n" +
-      "直接输出 Markdown 稿件正文，**不要**寒暄、不要解释你做了什么、不要问问题、不要在正文前后加代码围栏。\n";
-
-    var spec = KIND_SPEC[kind] || KIND_SPEC["逐字稿"];
-    var lines = [
-      "【任务】按前面的全部规则，为下面这一课写一份《" + spec.name + "》，直接输出稿件正文。",
-      "",
-      "【稿型】" + kind + "（" + spec.brief + "）",
-      "【课题】" + lesson.id + "《" + lesson.title + "》",
-      "【教材】教科版小学科学 五年级上册（2024 年审定 · 2026 秋修订）｜第" + num_cn + "单元 " + unit.name + " · 第 " + idx + " 课",
-      "【补充要求】" + (extra && extra.trim() ? extra.trim() : "无"),
-      "",
-      "【课时数据卡 · 后台知识库】以下数据由后台按课题取出，是唯一教材依据：",
-      "- 知识点、活动流程、器材准备、当堂检测题都用卡里的，不要自己另编实验、数据或页码；",
-      "- 卡里的教材定位 / 学情分析 / 教学目标 / 重难点，化成稿子对应的段落，可润色但不要改事实；",
-      "- 若卡里某项标注「待核对」或缺失，按卡如实写「待核对」，不得编造。",
-      "<<<数据卡开始>>>",
-      card.trim(),
-      "<<<数据卡结束>>>",
-      "",
-      "【格式硬要求】",
-      "- 第一行就是 `【课题】`，随后是信息块：`【稿型】`、`【时长】`、`【依据】`（依据写：`data/lessons/` 里这一课的数据卡，已核对）；",
-      "- 信息块之后写「学习目标」，至少覆盖核心素养 2 个维度（科学观念 / 科学思维 / 探究实践 / 态度责任）；"
-    ];
-    spec.rules.forEach(function(r){ lines.push("- " + r); });
-    lines.push("- 末尾必须有 `## 板书设计` 一节和一段 `来源说明`（写明参考了用户资料包内的课时教学设计/知识清单，仅提炼结构与知识点，话术为原创）；");
-    lines.push("- 涉及热水、明火、锐器、玻璃、电路、活体生物、药品时，在对应环节内嵌一句教师安全提醒语。");
-    return { system: system, user: lines.join("\n") };
-  }
-
-  function preparePrompt(lesson, kind, extra){
-    return Promise.all([loadBundle(), loadCard(lesson)]).then(function(arr){
-      return buildMessages(lesson, kind, extra, arr[0], arr[1]);
-    });
   }
 
   // ---------- 质检（check_output.py 的浏览器版，规则逐条对应） ----------
@@ -502,7 +338,6 @@
       results.push({ level: cond ? "PASS" : "FAIL", label: label, detail: detail || "" });
     }
     function hasAny(s, arr){ return arr.some(function(k){ return s.indexOf(k) >= 0; }); }
-    var errs = [];
 
     ["【课题】", "【稿型】", "【依据】"].forEach(function(key){
       check(text.indexOf(key) >= 0, "信息块含 " + key);
@@ -590,9 +425,8 @@
   }
 
   // 供调试与自动化核对
-  window.SCS = { checkText: checkText, detectType: detectType, buildMessages: buildMessages, assemble: function(cardMd, lesson, kind, extra){ return window.SCSAssemble.assemble(cardMd, lesson, kind, extra); } };
+  window.SCS = { checkText: checkText, detectType: detectType };
 
-  // ---------- 初始化 ----------
   // ---------- 桌面版（壳程序）探测：/api/shell 只在桌面版里存在 ----------
   function detectShell(){
     if (!/^https?:$/.test(location.protocol)) return Promise.resolve(null);
@@ -609,47 +443,29 @@
     beat();
     setInterval(beat, 8000);
   }
-  function guardEngine(){
-    if (window.SCSAssemble && window.SCSAssemble.assemble) return;
-    state.mode = "ai";
-    var eb = document.querySelector('.mode-btn[data-mode="engine"]');
-    if (eb) {
-      eb.disabled = true; eb.classList.remove("on");
-      eb.innerHTML = "离线拼装（当前程序缺少引擎文件）<small>旧版桌面版请重新下载 v0.8.0 以上的 exe，或先用 AI 写稿</small>";
-    }
-    Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function(x){
-      if (x.getAttribute("data-mode") === "ai") x.classList.add("on");
-    });
-    $("genBtn").textContent = "生成稿件";
-  }
 
+  // ---------- 初始化 ----------
   function init(){
     loadManifest().then(function(raw){
       state.manifest = manifestView(raw);
       return detectShell().then(function(sh){
-        state.cfg = loadCfg();
         if (!sh) return null;
         state.shell = sh;
         startHeartbeat();
-        return fetch("/api/config", { cache: "no-store" })
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(sc){
-            if (sc && typeof sc === "object") Object.keys(state.cfg).forEach(function(k){
-              if (sc[k] !== undefined && sc[k] !== null && sc[k] !== "") state.cfg[k] = sc[k];
-            });
-          }).catch(function(){});
+        return null;
       });
     }).then(function(){
-      guardEngine(); renderSub(); renderUnits(); renderConfig(); renderFoot(); renderBanner();
+      renderSub(); renderUnits(); renderFoot(); renderBanner();
+      autoLoad();
     }).catch(function(e){
-      $("subline").textContent = "读取知识库失败：" + e.message;
+      $("subline").textContent = "读取现成稿目录失败：" + e.message;
       setStatus("读取失败：" + e.message);
     });
   }
   function renderSub(){
     var m = state.manifest;
-    $("subline").innerHTML = "教科版小学科学 <b>五年级上册</b>（2024 年审定 · 2026 秋修订）· 知识库 <b>" +
-      m.units.length + " 单元 " + m.lessons.length + " 课</b> · 数据版本 v" + esc(m.package_version || "");
+    $("subline").innerHTML = "教科版小学科学 <b>五年级上册</b>（2024 年审定 · 2026 秋修订）· <b>" +
+      m.units.length + " 单元 " + m.lessons.length + " 课 · 现成稿 " + m.manuscripts_total + " 篇</b> · 数据版本 v" + esc(m.package_version || "");
   }
   function renderUnits(){
     var m = state.manifest, us = $("unit");
@@ -676,32 +492,13 @@
   function renderBanner(){
     var host = $("bannerHost"), html = "";
     if (state.shell) {
-      html += '<div class="banner info">桌面版：课程数据、规则引擎与网页已内置在这台电脑，启动时自动联网检查更新（断网也能用本地缓存）；离线拼装、拼提示词和质检都在本机完成，不经过任何服务器。</div>';
+      html = '<div class="banner info"><b>桌面版：</b>28 课 × 2 篇（共 ' + (state.manifest.manuscripts_total || 56) +
+        ' 篇）现成稿已内置在这个程序里，下载打开就能用——不用联网、不用填 Key、不调用模型；启动时若联网会自动检查更新。</div>';
     } else {
-      html += '<div class="banner info">网页版，打开就能用：不用安装、不用登录，知识库（28 张课时数据卡）就在这个网页后面，离线拼装、拼提示词和质检都在你的浏览器里完成，不经过任何服务器。</div>';
-    }
-    if (!state.cfg.api_key) {
-      html += '<div class="banner nokey"><b>不填 Key 也能出稿：</b>「出稿方式」默认就是「离线拼装」——规则引擎在本机按数据卡把整篇稿子拼出来（含质检），不联网、不花钱；<br>' +
-              '想要措辞更自然：点右上角「模型设置」填一个你自己的 Key（' +
-              (state.shell ? '保存在这台电脑的配置文件里，不会上传' : '只存在本机浏览器里，不会上传') + '），或把「提示词」复制去豆包 / Kimi / DeepSeek 让它写。</div>';
+      html = '<div class="banner info"><b>网页版，打开就能用：</b>28 课 × 2 篇（共 ' + (state.manifest.manuscripts_total || 56) +
+        ' 篇）现成稿（上课逐字稿 / 说课稿）随页面一起提供，选课即读；不填 Key、不调用模型，也不经过任何服务器，复制、下载、打印都在你的浏览器里完成。</div>';
     }
     host.innerHTML = html;
-  }
-  function renderConfig(){
-    var c = state.cfg, sel = $("cfgProvider");
-    sel.innerHTML = "";
-    Object.keys(PROVIDERS).forEach(function(k){
-      var o = document.createElement("option");
-      o.value = k; o.textContent = PROVIDERS[k].label; sel.appendChild(o);
-    });
-    sel.value = c.provider || "deepseek";
-    $("cfgBase").value = c.base_url || "";
-    $("cfgModel").value = c.model || "";
-    $("cfgKey").placeholder = c.api_key ? ("已保存（尾号 " + esc(c.api_key.slice(-4)) + "），留空不改") : "粘贴你的 Key";
-    sel.onchange = function(){
-      var p = PROVIDERS[sel.value];
-      if (p) { $("cfgBase").value = p.base_url; if (p.model) $("cfgModel").value = p.model; }
-    };
   }
   function renderFoot(){
     var m = state.manifest;
@@ -714,56 +511,35 @@
     }
     $("foot").innerHTML = shellLine + "<b>数据范围：</b>" + esc(m.coverage_summary || "") +
       "<br><b>本页不含：</b>" + esc(ni) +
-      "<br>知识库来自开源包 <code>data/lessons/</code>（28 张课时数据卡）；稿件由「离线规则引擎」（不用 Key）或你配置的大模型按数据卡 + 规则生成，请老师核对实验细节后使用。" +
+      "<br><b>现成稿：</b>28 课 × 2 篇 = " + m.manuscripts_total + " 篇（上课逐字稿 / 说课稿），均依据 <code>data/lessons/</code> 课时数据卡原创整理，并已逐篇通过格式质检；请老师结合班级实际核对实验细节后使用。" +
       "<br><a href=\"../index.html\">项目首页</a> · <a href=\"../USAGE.md\">使用说明</a> · <a href=\"../data/index.html\">数据覆盖</a> · <a href=\"../README.md\">README</a>";
   }
 
   // ---------- 交互 ----------
-  $("cfgToggle").onclick = function(){ var p = $("cfgPanel"); p.style.display = (p.style.display === "none") ? "" : "none"; };
-  $("cfgClose").onclick = function(){ $("cfgPanel").style.display = "none"; };
-  $("cfgSave").onclick = function(){
-    var body = { provider: $("cfgProvider").value, base_url: $("cfgBase").value.trim(), model: $("cfgModel").value.trim() };
-    var k = $("cfgKey").value.trim();
-    if (k) body.api_key = k;
-    saveCfg(body);
-    $("cfgKey").value = "";
-    renderConfig(); renderBanner();
-    $("cfgMsg").textContent = state.cfg.api_key ? "已保存 ✓" : "已保存（但还没有 Key）";
-    setTimeout(function(){ $("cfgMsg").textContent = ""; }, 2500);
-  };
-
   Array.prototype.forEach.call(document.querySelectorAll(".kind-btn"), function(b){
     b.onclick = function(){
       Array.prototype.forEach.call(document.querySelectorAll(".kind-btn"), function(x){ x.classList.remove("on"); });
       b.classList.add("on"); state.kind = b.getAttribute("data-kind");
+      state.text = "";
+      autoLoad();
     };
   });
-  Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function(b){
-    b.onclick = function(){
-      Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function(x){ x.classList.remove("on"); });
-      b.classList.add("on"); state.mode = b.getAttribute("data-mode");
-      if (!state.busy) {
-        $("genBtn").textContent = state.mode === "engine" ? "离线出稿" : "生成稿件";
-        setStatus(state.mode === "engine"
-          ? "离线拼装：不用 Key，点「离线出稿」直接出成稿（质检照样跑）"
-          : (state.cfg && state.cfg.api_key ? "AI 写稿：会用你填的 Key，把补充要求写进提示词" : "AI 写稿：还没填 Key，会先给你拼好的提示词"));
-      }
-    };
-  });
+  $("unit").addEventListener("change", function(){ autoLoad(); });
+  $("lesson").addEventListener("change", function(){ autoLoad(); });
 
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
     t.onclick = function(){
       Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("on"); });
       t.classList.add("on");
       var name = t.getAttribute("data-tab");
-      ["doc", "check", "prompt"].forEach(function(n){ $("pane-" + n).style.display = (n === name) ? "" : "none"; });
+      ["doc", "check"].forEach(function(n){ $("pane-" + n).style.display = (n === name) ? "" : "none"; });
     };
   });
   function switchTab(name){
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){
       x.classList.toggle("on", x.getAttribute("data-tab") === name);
     });
-    ["doc", "check", "prompt"].forEach(function(n){ $("pane-" + n).style.display = (n === name) ? "" : "none"; });
+    ["doc", "check"].forEach(function(n){ $("pane-" + n).style.display = (n === name) ? "" : "none"; });
   }
 
   $("viewRender").onclick = function(){ state.view = "render"; $("viewRender").classList.add("on"); $("viewRaw").classList.remove("on"); paintDoc(); };
@@ -771,6 +547,7 @@
 
   function currentLesson(){
     var lid = $("lesson").value, m = state.manifest;
+    if (!m) return null;
     return m.lessons.filter(function(x){ return x.id === lid; })[0] || null;
   }
   function paintDoc(){
@@ -784,6 +561,60 @@
     var k = state.kind === "说课稿" ? "说课稿" : "上课逐字稿";
     return "五上" + l.id + "-" + l.title + "-" + k + ".md";
   }
+  function setBusy(b){
+    state.loading = b;
+    $("genBtn").disabled = b;
+    $("genBtn").textContent = b ? "正在读取…" : "打开现成稿";
+    $("copyBtn").disabled = b || !state.text;
+    $("dlBtn").disabled = b || !state.text;
+    $("printBtn").disabled = b || !state.text;
+  }
+
+  // ---------- 打开现成稿 ----------
+  function autoLoad(){
+    var l = currentLesson();
+    if (!l) return;
+    state.lastLesson = l;
+    var ms = (l.manuscripts || {})[state.kind];
+    if (!ms || !ms.file) {
+      state.text = "";
+      setBusy(false);
+      $("doc").innerHTML = '<div class="placeholder"><div class="big">这一课暂无「' + esc(state.kind) + '」现成稿</div>请换一篇稿型，或换一节课试试。</div>';
+      setStatus("这一课暂无该稿型现成稿");
+      return;
+    }
+    var seq = ++state.loadSeq;
+    setBusy(true);
+    $("checkEmpty").style.display = ""; $("checkBody").style.display = "none";
+    $("checkEmpty").textContent = "稿子打开后自动质检。";
+    $("checkDot").classList.remove("show");
+    $("checkBody").innerHTML = "";
+    $("doc").innerHTML = '<div class="placeholder"><div class="big">正在打开现成稿…</div>' +
+      esc(l.id + "《" + l.title + "》· " + (state.kind === "说课稿" ? "说课稿" : "上课逐字稿")) + "</div>";
+    setStatus("正在读取…");
+    fetchText("../" + encPath(ms.file)).then(function(t){
+      if (seq !== state.loadSeq) return;
+      state.text = t;
+      setBusy(false);
+      switchTab("doc");
+      paintDoc();
+      runCheck();
+      var secs = 0;
+      setStatus("已打开现成稿 · <b>" + t.length + "</b> 字 · 内置原创稿，无需 Key、不调用模型");
+    }).catch(function(e){
+      if (seq !== state.loadSeq) return;
+      state.text = "";
+      setBusy(false);
+      var msg = e && e.message ? e.message : String(e);
+      setStatus("打开现成稿失败：" + esc(msg));
+      $("doc").innerHTML = '<div class="placeholder"><div class="big">打开现成稿失败</div>' + esc(msg) + "</div>";
+    });
+  }
+
+  $("genBtn").onclick = function(){
+    if (state.loading) return;
+    autoLoad();
+  };
 
   $("cardBtn").onclick = function(){
     var l = currentLesson(); if (!l) return;
@@ -795,26 +626,6 @@
     }).catch(function(e){ setStatus("读取数据卡失败：" + e.message); });
   };
   $("cardClose").onclick = function(){ $("cardPanel").style.display = "none"; };
-
-  // ---------- 提示词面板 ----------
-  function fillPromptPane(mode){
-    $("promptHint").style.display = (mode === "no_key" || mode === "engine") ? "" : "none";
-    if (mode === "engine") {
-      $("promptHint").innerHTML = "这是「AI 写稿」用的提示词（规则 + 这一课的数据卡）。想给刚出的离线稿润色：把「规则（系统提示词）」和这份要求复制给豆包 / Kimi，再把稿子贴进去说「按这个风格润色，环节时长和数据别改」；或者直接在「出稿方式」切到「AI 写稿」重新生成。";
-    }
-    if (mode === "no_key") {
-      $("promptHint").innerHTML = "还没有模型 Key，所以把拼好的提示词交给你：点「复制这段」（先复制这一份，再点上面「规则（系统提示词）」也复制一份），" +
-        "到豆包 / Kimi / DeepSeek 新建对话，先发规则、再发要求即可。<br>或者在右上角「模型设置」填上 Key，以后点一下就出稿。";
-    }
-    $("promptText").textContent = state.prompt[state.pvTab === "system" ? "system" : "user"] || "";
-    $("copyPrompt").disabled = !state.prompt.user;
-  }
-  $("pvUser").onclick = function(){ state.pvTab = "user"; $("pvUser").classList.add("on"); $("pvSystem").classList.remove("on"); fillPromptPane(state.promptMode); };
-  $("pvSystem").onclick = function(){ state.pvTab = "system"; $("pvSystem").classList.add("on"); $("pvUser").classList.remove("on"); fillPromptPane(state.promptMode); };
-  $("copyPrompt").onclick = function(){
-    var t = state.prompt[state.pvTab === "system" ? "system" : "user"] || "";
-    copy(t, "已复制，去 AI 里粘贴吧");
-  };
 
   function copy(text, okMsg){
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -830,192 +641,11 @@
     document.body.removeChild(ta);
   }
 
-  // ---------- 生成 ----------
-  function setBusy(b){
-    state.busy = b;
-    $("genBtn").disabled = b;
-    $("genBtn").textContent = b ? (state.mode === "engine" ? "拼装中…" : "生成中…")
-                                 : (state.mode === "engine" ? "离线出稿" : "生成稿件");
-    $("stopBtn").disabled = !b || state.mode === "engine";
-    $("copyBtn").disabled = b || !state.text;
-    $("dlBtn").disabled = b || !state.text;
-    $("printBtn").disabled = b || !state.text;
-  }
-
-  var lastPaint = 0;
-  function maybePaint(force){
-    var now = Date.now();
-    if (!force && now - lastPaint < 320) return;
-    lastPaint = now; paintDoc();
-  }
-
-  function showNoKey(prompt, kind, lid, title){
-    state.prompt = { system: prompt.system, user: prompt.user };
-    state.promptMode = "no_key"; state.pvTab = "user";
-    $("pvUser").classList.add("on"); $("pvSystem").classList.remove("on");
-    $("copyPrompt").disabled = false;
-    fillPromptPane("no_key");
-    $("doc").innerHTML = '<div class="placeholder"><div class="big">还没有填模型 Key</div>想直接出成稿：把上面的「出稿方式」切到「离线拼装」（不用 Key）；<br>想用 AI 写：上面「提示词」里是已经拼好的内容（规则 + 这一课的数据卡），复制给豆包 / Kimi 就能出稿，或点右上角填 Key。</div>';
-    setBusy(false); setStatus("未配置 Key：已生成提示词");
-    switchTab("prompt");
-  }
-
-  function streamModel(cfg, messages, ctrl){
-    var url = String(cfg.base_url || "").replace(/\/+$/, "") + "/chat/completions";
-    var body = { model: cfg.model, messages: messages, temperature: Number(cfg.temperature || 0.7), stream: true };
-    if (cfg.max_tokens) body.max_tokens = Number(cfg.max_tokens);
-    return fetch(url, {
-      method: "POST", signal: ctrl.signal,
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.api_key, "Accept": "text/event-stream" },
-      body: JSON.stringify(body)
-    }).then(function(res){
-      if (!res.ok) {
-        return res.text().then(function(t){
-          var msg = t;
-          try { var j = JSON.parse(t); msg = (j.error && (j.error.message || j.error.code)) || t; } catch (e) { /* 保留原文 */ }
-          throw new Error("模型接口返回 " + res.status + "：" + String(msg).slice(0, 300));
-        });
-      }
-      var ct = res.headers.get("Content-Type") || "";
-      if (ct.indexOf("event-stream") < 0) {
-        return res.text().then(function(t){
-          var out = "";
-          try {
-            var j = JSON.parse(t);
-            out = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-          } catch (e) { throw new Error("返回内容无法解析：" + t.slice(0, 200)); }
-          if (!out) throw new Error("模型没有返回正文：" + t.slice(0, 200));
-          state.text += out;
-          maybePaint(true);
-          return null;
-        });
-      }
-      var reader = res.body.getReader(), dec = new TextDecoder("utf-8"), buf = "";
-      var first = true;
-      function pump(){
-        return reader.read().then(function(r){
-          if (r.done) return null;
-          buf += dec.decode(r.value, { stream: true });
-          var lines = buf.split("\n");
-          buf = lines.pop();
-          lines.forEach(function(raw){
-            var line = raw.trim();
-            if (line.indexOf("data:") !== 0) return;
-            var payload = line.slice(5).trim();
-            if (payload === "[DONE]" || !payload) return;
-            var obj;
-            try { obj = JSON.parse(payload); } catch (e) { return; }
-            if (obj.error) throw new Error(String(obj.error.message || obj.error.code || JSON.stringify(obj.error)).slice(0, 300));
-            (obj.choices || []).forEach(function(ch){
-              var piece = (ch.delta && ch.delta.content) || "";
-              if (piece) {
-                state.text += piece;
-                if (first) { first = false; $("doc").innerHTML = ""; }
-                maybePaint(false);
-                setStatus("正在生成… 已 <b>" + state.text.length + "</b> 字");
-              }
-            });
-          });
-          return pump();
-        });
-      }
-      return pump().then(function(){ state.text += dec.decode(); maybePaint(true); return null; });
-    });
-  }
-
-  function runEngine(l){
-    if (!window.SCSAssemble || !window.SCSAssemble.assemble) { setStatus("规则引擎没加载成功，请刷新页面重试"); return; }
-    state.text = "";
-    $("doc").innerHTML = '<div class="placeholder"><div class="big">正在拼装…</div>规则引擎正在读这一课的数据卡。</div>';
-    $("checkEmpty").style.display = ""; $("checkBody").style.display = "none";
-    $("checkEmpty").textContent = "拼装完成后自动质检。";
-    $("checkDot").classList.remove("show");
-    $("checkBody").innerHTML = "";
-    switchTab("doc");
-    setBusy(true);
-    var t0 = Date.now();
-    loadCard(l).then(function(md){
-      var r = window.SCSAssemble.assemble(md, l, state.kind, $("extra").value);
-      state.text = r.text;
-      paintDoc();
-      var secs = Math.max(0.1, Math.round((Date.now() - t0) / 100) / 10);
-      setBusy(false);
-      $("copyBtn").disabled = false; $("dlBtn").disabled = false; $("printBtn").disabled = false;
-      runCheck();
-      setStatus("离线拼装完成 · <b>" + state.text.length + "</b> 字 · 用时 " + secs + " 秒 · 未调用模型、不花钱");
-      preparePrompt(l, state.kind, "").then(function(p){
-        state.prompt = { system: p.system, user: p.user };
-        state.promptMode = "engine";
-        fillPromptPane("engine");
-      }).catch(function(){ /* 提示词没准备好不影响已经出的稿子 */ });
-    }).catch(function(e){
-      setBusy(false);
-      var msg = e && e.message ? e.message : String(e);
-      setStatus("离线拼装失败：" + esc(msg));
-      $("doc").innerHTML = '<div class="placeholder"><div class="big">离线拼装失败</div>' + esc(msg) + "</div>";
-    });
-  }
-
-  $("genBtn").onclick = function(){
-    var l = currentLesson();
-    if (!l) { setStatus("请先选一节课"); return; }
-    state.lastLesson = l;
-    if (state.mode === "engine") { runEngine(l); return; }
-    state.text = "";
-    $("doc").innerHTML = '<div class="placeholder"><div class="big">正在准备…</div>读取这一课的数据卡与写作规则。</div>';
-    $("checkEmpty").style.display = ""; $("checkBody").style.display = "none";
-    $("checkEmpty").textContent = "生成完成后自动质检。";
-    $("checkDot").classList.remove("show");
-    $("checkBody").innerHTML = "";
-    switchTab("doc");
-    setBusy(true);
-    var t0 = Date.now();
-    var ctrl = new AbortController();
-    state.abort = ctrl;
-    var kind = state.kind, extra = $("extra").value;
-    var cfg = state.cfg || loadCfg();
-
-    preparePrompt(l, kind, extra).then(function(prompt){
-      state.prompt = { system: prompt.system, user: prompt.user };
-      if (!cfg.api_key) { showNoKey(prompt, kind, l.id, l.title); return null; }
-      state.promptMode = "model";
-      $("doc").innerHTML = '<div class="placeholder"><div class="big">正在生成…</div>稿子会一边生成一边显示在这里。</div>';
-      setStatus("正在请求模型…");
-      return streamModel(cfg, [{ role: "system", content: prompt.system }, { role: "user", content: prompt.user }], ctrl)
-        .then(function(){
-          maybePaint(true);
-          var secs = Math.round((Date.now() - t0) / 1000);
-          setBusy(false);
-          if (!state.text.trim()) { setStatus("没有拿到内容，请检查模型设置"); return null; }
-          setStatus("生成完成 · <b>" + state.text.length + "</b> 字 · 用时 " + secs + " 秒");
-          $("copyBtn").disabled = false; $("dlBtn").disabled = false; $("printBtn").disabled = false;
-          runCheck();
-          return null;
-        });
-    }).catch(function(e){
-      if (e && e.name === "AbortError") {
-        setBusy(false);
-        setStatus("已停止生成 · 已有 <b>" + state.text.length + "</b> 字");
-        if (state.text) runCheck();
-        return;
-      }
-      setBusy(false);
-      var msg = e && e.message ? e.message : String(e);
-      if (e && e.name === "TypeError") {
-        msg = "请求没发出去或没有响应（" + msg + "）。可能原因：网络不通、接口地址写错、浏览器拦了跨域请求；可换 DeepSeek / 豆包 / 通义，或先不填 Key，用提示词去豆包出稿。";
-      }
-      setStatus("出错了：" + esc(msg));
-      $("doc").innerHTML = '<div class="placeholder"><div class="big">出错了</div>' + esc(msg) + "</div>";
-    });
-  };
-  $("stopBtn").onclick = function(){ if (state.abort) state.abort.abort(); };
-
   // ---------- 质检面板 ----------
   function runCheck(){
     if (!state.text.trim()) return;
     $("checkEmpty").style.display = ""; $("checkEmpty").textContent = "质检中…";
     $("checkBody").style.display = "none";
-    // 让浏览器先把「质检中」画出来
     setTimeout(function(){
       try { renderCheck(checkText(state.text, fileName())); }
       catch (e) { $("checkEmpty").textContent = "质检出错：" + (e && e.message ? e.message : e); }
@@ -1042,11 +672,10 @@
     html += '<div class="qmeta">统计：师原话 <b>' + (st.teacher_lines || 0) + "</b> 句 ｜ 追问 <b>" + (st.followup || 0) +
       "</b> 处 ｜ 预设学生回应 <b>" + (st.student_replies || 0) + "</b> 处 ｜ 过渡语 <b>" + (st.transitions || 0) +
       "</b> 处 ｜ 全稿 <b>" + (st.chars || 0) + "</b> 字" +
-      (r.passed ? "" : "<br><b>怎么处理：</b>未通过的项可以直接在「稿件」里手动改；AI 写稿时也可以在「补充要求」里写明「上次稿子的问题：xxx」再点一次生成。离线稿的内容来自数据卡，改完再复制或下载即可。") +
+      (r.passed ? "" : "<br><b>说明：</b>未通过的项多为教材核对或表述类提示，可直接在「稿件」里手改后复制或下载。") +
       "</div>";
     b.innerHTML = html;
     $("checkDot").classList.add("show");
-    if (!r.passed) setStatus("生成完成，但有 <b>" + r.failed + "</b> 项质检未通过，点「质检结果」查看");
   }
 
   // ---------- 导出 ----------
@@ -1073,8 +702,8 @@
       'footer{margin-top:24px;border-top:1px solid #e4e2dc;padding-top:10px;font-size:12px;color:#6b6f76;}' +
       '@page{margin:18mm 16mm;}</style></head><body>' +
       renderMd(state.text) +
-      '<footer>由「小学科学 · 网页出稿台」生成（知识库 v' + esc((state.manifest || {}).package_version || "") +
-      "）· AI 辅助整理，请教师核对教材与实验细节后使用。</footer></body></html>");
+      '<footer>由「小学科学 · 网页出稿台」打开的内置现成稿（数据 v' + esc((state.manifest || {}).package_version || "") +
+      "）· 请教师核对教材与实验细节后使用。</footer></body></html>");
     w.document.close();
     w.focus();
     setTimeout(function(){ w.print(); }, 300);

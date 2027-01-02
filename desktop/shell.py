@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """小学科学出稿台 · 桌面版（薄壳程序）
 
-它只做四件事：
-  1. 把内置的网页与课程数据放进一个本地 HTTP 服务（只监听 127.0.0.1，外面访问不到）
+它只做三件事：
+  1. 把内置的网页、课程数据卡与 56 篇现成稿放进一个本地 HTTP 服务（只监听 127.0.0.1，外面访问不到）
   2. 启动时后台联网检查更新：GitHub 上的内容更新后，自动同步到本机缓存（断网就用内置快照）
-  3. 提供 /api/config 接口，让模型 Key 存在本机配置文件里（换端口、清浏览器都不丢）
-  4. 用 Edge / Chrome 的「--app」方式打开一个像桌面软件的窗口；窗口关了，程序自动退出
+  3. 用 Edge / Chrome 的「--app」方式打开一个像桌面软件的窗口；窗口关了，程序自动退出
+
+不填 Key、不调用模型：网页直接读取内置的现成稿。
 
 用法：
     python shell.py              # 正常使用
@@ -31,14 +32,8 @@ from pathlib import Path
 
 APP_NAME = "小学科学出稿台"
 APP_ID = "science-class-script-desktop"
-SHELL_VERSION = "1.1.0"
+SHELL_VERSION = "1.2.0"
 REMOTE_BASE = "https://dingj-hi.github.io/science-class-script/"
-SYNC_FILES = [
-    "app/index.html",
-    "app/engine.js",
-    "data/manifest.json",
-    "bundle/science-class-script.bundle.md",
-]
 DEFAULT_PORT = 8790
 PORT_TRIES = 12
 
@@ -52,7 +47,6 @@ def data_root() -> Path:
 
 DATA_DIR = data_root()
 SITE_DIR = DATA_DIR / "site"          # 联网同步下来的最新内容（优先使用）
-CONFIG_FILE = DATA_DIR / "config.json"
 STATE_FILE = DATA_DIR / "state.json"
 LOG_FILE = DATA_DIR / "shell.log"
 PROFILE_DIR = DATA_DIR / "browser-profile"
@@ -122,20 +116,33 @@ def _atomic_write(path: Path, data: bytes) -> None:
     tmp.write_bytes(data)
     os.replace(tmp, path)
 
+def _manuscript_files(manifest: dict) -> list[str]:
+    """从 manifest 里取出全部现成稿相对路径（每课 2 篇：逐字稿 + 说课稿）。"""
+    ed = (manifest.get("editions") or [{}])[0]
+    out: list[str] = []
+    for x in ed.get("lessons", []):
+        ms = x.get("manuscripts") or {}
+        for kind in ("逐字稿", "说课稿"):
+            f = (ms.get(kind) or {}).get("file")
+            if f:
+                out.append(f)
+    return out
+
 def sync(verbose: bool = True, force: bool = False) -> dict:
-    """从 GitHub Pages 拉取最新网页、数据卡与规则。失败时保留旧缓存，不抛异常。"""
+    """从 GitHub Pages 拉取最新网页、数据卡、现成稿与规则。失败时保留旧缓存，不抛异常。"""
     res = {"ok": False, "updated": False, "files": 0, "version": None, "error": None, "skipped": False}
     with _sync_lock:
         try:
             manifest_raw = _fetch_retry("data/manifest.json")
             manifest = json.loads(manifest_raw.decode("utf-8"))
             version = str(manifest.get("package_version") or "")
+            ms_files = _manuscript_files(manifest)
             st = load_state()
-            # 版本没变、且上次同步的网页还在 → 不用重复下载
+            # 版本没变、且上次同步的网页/规则/现成稿都还在 → 不用重复下载
             if (not force and version and st.get("version") == version
                     and (SITE_DIR / "app" / "index.html").is_file()
-                    and (SITE_DIR / "app" / "engine.js").is_file()
-                    and (SITE_DIR / "bundle" / "science-class-script.bundle.md").is_file()):
+                    and (SITE_DIR / "bundle" / "science-class-script.bundle.md").is_file()
+                    and all((SITE_DIR / rel).is_file() for rel in ms_files)):
                 st["synced_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
                 save_state(st)
                 res.update({"ok": True, "updated": False, "skipped": True,
@@ -152,19 +159,23 @@ def sync(verbose: bool = True, force: bool = False) -> dict:
             for rel in lessons:
                 if not rel.startswith("data/") or ".." in rel:
                     raise RuntimeError("课时路径异常：" + str(rel))
+            for rel in ms_files:
+                if not rel.startswith("data/manuscripts/") or ".." in rel:
+                    raise RuntimeError("现成稿路径异常：" + str(rel))
 
             # 并发取回全部文件并校验，再一起落盘（避免半截更新把数据弄坏）
-            todo = ["app/index.html", "app/engine.js", "bundle/science-class-script.bundle.md"] + lessons
-            with ThreadPoolExecutor(max_workers=4) as pool:
+            todo = ["app/index.html", "bundle/science-class-script.bundle.md"] + lessons + ms_files
+            with ThreadPoolExecutor(max_workers=6) as pool:
                 got = dict(zip(todo, pool.map(_fetch_retry, todo)))
             page = got["app/index.html"]
-            if len(page) < 10000 or b"SCS" not in page:
+            if len(page) < 8000 or b"SCS" not in page:
                 raise RuntimeError("网页内容校验失败")
-            eng = got["app/engine.js"]
-            if len(eng) < 8000 or b"SCSAssemble" not in eng:
-                raise RuntimeError("规则引擎校验失败")
             if len(got["bundle/science-class-script.bundle.md"]) < 20000:
                 raise RuntimeError("规则合集校验失败")
+            for rel in ms_files:
+                body = got[rel]
+                if len(body) < 800 or "【课题】".encode("utf-8") not in body:
+                    raise RuntimeError("现成稿校验失败：" + rel)
 
             files: dict[str, bytes] = {"data/manifest.json": manifest_raw}
             files.update(got)
@@ -174,10 +185,11 @@ def sync(verbose: bool = True, force: bool = False) -> dict:
             changed = st.get("version") != version or st.get("synced_at") is None
             st.update({"synced_at": time.strftime("%Y-%m-%d %H:%M:%S"), "version": version})
             save_state(st)
-            res.update({"ok": True, "updated": True, "files": len(files), "version": version})
+            res.update({"ok": True, "updated": True, "files": len(files), "version": version,
+                        "manuscripts": len(ms_files)})
             SYNC_STATE.update({"at": st["synced_at"], "result": res, "version": version})
             if verbose:
-                log(f"同步成功 v{version} 共 {len(files)} 个文件")
+                log(f"同步成功 v{version} 共 {len(files)} 个文件（含现成稿 {len(ms_files)} 篇）")
         except Exception as e:  # 断网、超时、被墙……都算正常，用旧缓存
             res["error"] = str(e)
             SYNC_STATE.update({"at": SYNC_STATE.get("at"), "result": res})
@@ -255,18 +267,6 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, obj, code: int = 200):
         self._send(code, "application/json; charset=utf-8", json.dumps(obj, ensure_ascii=False).encode("utf-8"))
 
-    def _read_json(self):
-        try:
-            n = int(self.headers.get("Content-Length") or 0)
-        except Exception:
-            n = 0
-        if n <= 0 or n > 200_000:
-            return None
-        try:
-            return json.loads(self.rfile.read(n).decode("utf-8"))
-        except Exception:
-            return None
-
     # ---- GET
     def do_GET(self):
         try:
@@ -276,28 +276,23 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/shell":
                 st = load_state()
                 m = None
+                ms_total = None
                 mf = find_static("data/manifest.json")
                 if mf:
                     try:
-                        m = json.loads(mf.read_text(encoding="utf-8")).get("package_version")
+                        mj = json.loads(mf.read_text(encoding="utf-8"))
+                        m = mj.get("package_version")
+                        ms_total = mj.get("manuscripts_total")
                     except Exception:
                         pass
                 self._json({
                     "app": APP_ID, "shell": True, "name": APP_NAME,
                     "shell_version": SHELL_VERSION, "data_version": m,
+                    "manuscripts_total": ms_total,
                     "synced_at": st.get("synced_at"), "sync_version": st.get("version"),
-                    "site_dir": str(SITE_DIR), "config_path": str(CONFIG_FILE),
+                    "site_dir": str(SITE_DIR),
                     "remote": REMOTE_BASE,
                 })
-                return
-            if path == "/api/config":
-                cfg = {}
-                try:
-                    if CONFIG_FILE.exists():
-                        cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-                except Exception:
-                    cfg = {}
-                self._json(cfg if isinstance(cfg, dict) else {})
                 return
             if path == "/api/ping":
                 self.server.last_ping = time.time()  # type: ignore[attr-defined]
@@ -331,30 +326,6 @@ class Handler(BaseHTTPRequestHandler):
         try:
             parsed = urllib.parse.urlparse(self.path)
             path = urllib.parse.unquote(parsed.path)
-            if path == "/api/config":
-                body = self._read_json()
-                if not isinstance(body, dict):
-                    self._json({"ok": False, "error": "bad json"}, 400)
-                    return
-                allowed = {"provider", "base_url", "model", "api_key", "temperature", "max_tokens"}
-                out = {}
-                # 保留原有字段里本次没提交的（例如只改 Key）
-                try:
-                    if CONFIG_FILE.exists():
-                        old = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-                        if isinstance(old, dict):
-                            out.update({k: v for k, v in old.items() if k in allowed})
-                except Exception:
-                    pass
-                for k, v in body.items():
-                    if k in allowed:
-                        out[k] = v
-                _atomic_write(CONFIG_FILE, json.dumps(out, ensure_ascii=False, indent=2).encode("utf-8"))
-                res = dict(out)
-                res.pop("api_key", None)
-                res["has_key"] = bool(out.get("api_key"))
-                self._json({"ok": True, "config": res})
-                return
             if path == "/api/sync":
                 q = urllib.parse.parse_qs(parsed.query)
                 force = q.get("force", ["0"])[0] in ("1", "true", "yes")
