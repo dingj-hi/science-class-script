@@ -1,8 +1,15 @@
 {
   "schema_version": 1,
-  "package_version": "0.9.0",
-  "updated": "2027-01-03",
-  "coverage_summary": "仅收录教科版小学科学 五年级上册（2024年审定，2026秋修订）：4 单元 28 课。其他年级/册次/版本均未收录。",
+  "package_version": "1.0.0",
+  "updated": "2027-01-02",
+  "coverage_summary": "收录教科版小学科学 5 个册次：五年级上册（2024年审定，2026秋修订，4 单元 28 课）+ 三年级下册（3 单元 24 课）+ 四年级上册（3 单元 24 课）+ 四年级下册（3 单元 24 课）+ 五年级下册（4 单元 28 课），合计 17 个单元 128 课；其他年级/册次/版本均未收录。",
+  "grades_covered": [
+    "三年级下册",
+    "四年级上册",
+    "四年级下册",
+    "五年级上册",
+    "五年级下册"
+  ],
   "editions": [
     {
       "id": "jkn-5a-2026autumn",
@@ -594,17 +601,2145 @@
         "课本页码",
         "单元小结与科学阅读的独立数据卡",
         "其他年级、册次、教材版本"
+      ],
+      "prefix": "五上"
+    },
+    {
+      "id": "jkn-3b",
+      "textbook": "教科版小学科学",
+      "grade": "三年级下册",
+      "prefix": "三下",
+      "unit_count": 3,
+      "lesson_count": 24,
+      "units": [
+        {
+          "no": 1,
+          "name": "物体的运动",
+          "lesson_ids": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        {
+          "no": 2,
+          "name": "动物的一生",
+          "lesson_ids": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7",
+            "2.8"
+          ]
+        },
+        {
+          "no": 3,
+          "name": "太阳、地球和月球",
+          "lesson_ids": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6",
+            "3.7",
+            "3.8"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "运动和位置",
+          "unit": 1,
+          "file": "data/lessons/三下1.1-运动和位置.md",
+          "knowledge_points": 5,
+          "chars": 4084,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.1-运动和位置-上课逐字稿.md",
+              "chars": 6986
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.1-运动和位置-说课稿.md",
+              "chars": 4873
+            }
+          }
+        },
+        {
+          "id": "1.2",
+          "title": "各种各样的运动",
+          "unit": 1,
+          "file": "data/lessons/三下1.2-各种各样的运动.md",
+          "knowledge_points": 5,
+          "chars": 3132,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.2-各种各样的运动-上课逐字稿.md",
+              "chars": 6564
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.2-各种各样的运动-说课稿.md",
+              "chars": 4643
+            }
+          }
+        },
+        {
+          "id": "1.3",
+          "title": "直线运动和曲线运动",
+          "unit": 1,
+          "file": "data/lessons/三下1.3-直线运动和曲线运动.md",
+          "knowledge_points": 3,
+          "chars": 3640,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.3-直线运动和曲线运动-上课逐字稿.md",
+              "chars": 6749
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.3-直线运动和曲线运动-说课稿.md",
+              "chars": 4695
+            }
+          }
+        },
+        {
+          "id": "1.4",
+          "title": "物体在斜面上运动",
+          "unit": 1,
+          "file": "data/lessons/三下1.4-物体在斜面上运动.md",
+          "knowledge_points": 4,
+          "chars": 2919,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.4-物体在斜面上运动-上课逐字稿.md",
+              "chars": 5819
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.4-物体在斜面上运动-说课稿.md",
+              "chars": 4477
+            }
+          }
+        },
+        {
+          "id": "1.5",
+          "title": "比较相同距离内运动的快慢",
+          "unit": 1,
+          "file": "data/lessons/三下1.5-比较相同距离内运动的快慢.md",
+          "knowledge_points": 4,
+          "chars": 3259,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.5-比较相同距离内运动的快慢-上课逐字稿.md",
+              "chars": 6155
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.5-比较相同距离内运动的快慢-说课稿.md",
+              "chars": 4510
+            }
+          }
+        },
+        {
+          "id": "1.6",
+          "title": "比较相同时间内运动的快慢",
+          "unit": 1,
+          "file": "data/lessons/三下1.6-比较相同时间内运动的快慢.md",
+          "knowledge_points": 2,
+          "chars": 3717,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.6-比较相同时间内运动的快慢-上课逐字稿.md",
+              "chars": 6786
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.6-比较相同时间内运动的快慢-说课稿.md",
+              "chars": 4645
+            }
+          }
+        },
+        {
+          "id": "1.7",
+          "title": "我们的“过山车”",
+          "unit": 1,
+          "file": "data/lessons/三下1.7-我们的“过山车”.md",
+          "knowledge_points": 3,
+          "chars": 3354,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.7-我们的“过山车”-上课逐字稿.md",
+              "chars": 6209
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.7-我们的“过山车”-说课稿.md",
+              "chars": 4811
+            }
+          }
+        },
+        {
+          "id": "1.8",
+          "title": "测试“过山车”",
+          "unit": 1,
+          "file": "data/lessons/三下1.8-测试“过山车”.md",
+          "knowledge_points": 2,
+          "chars": 3820,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下1.8-测试“过山车”-上课逐字稿.md",
+              "chars": 6743
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下1.8-测试“过山车”-说课稿.md",
+              "chars": 4646
+            }
+          }
+        },
+        {
+          "id": "2.1",
+          "title": "迎接蚕宝宝的到来",
+          "unit": 2,
+          "file": "data/lessons/三下2.1-迎接蚕宝宝的到来.md",
+          "knowledge_points": 6,
+          "chars": 3393,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.1-迎接蚕宝宝的到来-上课逐字稿.md",
+              "chars": 6439
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.1-迎接蚕宝宝的到来-说课稿.md",
+              "chars": 4736
+            }
+          }
+        },
+        {
+          "id": "2.2",
+          "title": "认识其他动物的卵",
+          "unit": 2,
+          "file": "data/lessons/三下2.2-认识其他动物的卵.md",
+          "knowledge_points": 5,
+          "chars": 3395,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.2-认识其他动物的卵-上课逐字稿.md",
+              "chars": 6352
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.2-认识其他动物的卵-说课稿.md",
+              "chars": 4753
+            }
+          }
+        },
+        {
+          "id": "2.3",
+          "title": "蚕长大了",
+          "unit": 2,
+          "file": "data/lessons/三下2.3-蚕长大了.md",
+          "knowledge_points": 8,
+          "chars": 3967,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.3-蚕长大了-上课逐字稿.md",
+              "chars": 6714
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.3-蚕长大了-说课稿.md",
+              "chars": 4862
+            }
+          }
+        },
+        {
+          "id": "2.4",
+          "title": "蚕变了新模样",
+          "unit": 2,
+          "file": "data/lessons/三下2.4-蚕变了新模样.md",
+          "knowledge_points": 3,
+          "chars": 2964,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.4-蚕变了新模样-上课逐字稿.md",
+              "chars": 5685
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.4-蚕变了新模样-说课稿.md",
+              "chars": 4647
+            }
+          }
+        },
+        {
+          "id": "2.5",
+          "title": "茧中钻出了蚕蛾",
+          "unit": 2,
+          "file": "data/lessons/三下2.5-茧中钻出了蚕蛾.md",
+          "knowledge_points": 5,
+          "chars": 3676,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.5-茧中钻出了蚕蛾-上课逐字稿.md",
+              "chars": 6788
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.5-茧中钻出了蚕蛾-说课稿.md",
+              "chars": 4859
+            }
+          }
+        },
+        {
+          "id": "2.6",
+          "title": "蚕的一生",
+          "unit": 2,
+          "file": "data/lessons/三下2.6-蚕的一生.md",
+          "knowledge_points": 6,
+          "chars": 4604,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.6-蚕的一生-上课逐字稿.md",
+              "chars": 6916
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.6-蚕的一生-说课稿.md",
+              "chars": 4850
+            }
+          }
+        },
+        {
+          "id": "2.7",
+          "title": "动物的繁殖",
+          "unit": 2,
+          "file": "data/lessons/三下2.7-动物的繁殖.md",
+          "knowledge_points": 5,
+          "chars": 3874,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.7-动物的繁殖-上课逐字稿.md",
+              "chars": 7112
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.7-动物的繁殖-说课稿.md",
+              "chars": 4947
+            }
+          }
+        },
+        {
+          "id": "2.8",
+          "title": "动物的一生",
+          "unit": 2,
+          "file": "data/lessons/三下2.8-动物的一生.md",
+          "knowledge_points": 5,
+          "chars": 4500,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下2.8-动物的一生-上课逐字稿.md",
+              "chars": 6917
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下2.8-动物的一生-说课稿.md",
+              "chars": 4869
+            }
+          }
+        },
+        {
+          "id": "3.1",
+          "title": "仰望天空",
+          "unit": 3,
+          "file": "data/lessons/三下3.1-仰望天空.md",
+          "knowledge_points": 4,
+          "chars": 3570,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.1-仰望天空-上课逐字稿.md",
+              "chars": 5866
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.1-仰望天空-说课稿.md",
+              "chars": 4575
+            }
+          }
+        },
+        {
+          "id": "3.2",
+          "title": "阳光下物体的影子",
+          "unit": 3,
+          "file": "data/lessons/三下3.2-阳光下物体的影子.md",
+          "knowledge_points": 6,
+          "chars": 4141,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.2-阳光下物体的影子-上课逐字稿.md",
+              "chars": 6582
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.2-阳光下物体的影子-说课稿.md",
+              "chars": 4645
+            }
+          }
+        },
+        {
+          "id": "3.3",
+          "title": "影子的秘密",
+          "unit": 3,
+          "file": "data/lessons/三下3.3-影子的秘密.md",
+          "knowledge_points": 6,
+          "chars": 3954,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.3-影子的秘密-上课逐字稿.md",
+              "chars": 6460
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.3-影子的秘密-说课稿.md",
+              "chars": 4665
+            }
+          }
+        },
+        {
+          "id": "3.4",
+          "title": "月相变化的规律",
+          "unit": 3,
+          "file": "data/lessons/三下3.4-月相变化的规律.md",
+          "knowledge_points": 5,
+          "chars": 3401,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.4-月相变化的规律-上课逐字稿.md",
+              "chars": 6623
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.4-月相变化的规律-说课稿.md",
+              "chars": 4744
+            }
+          }
+        },
+        {
+          "id": "3.5",
+          "title": "月球—地球的卫星",
+          "unit": 3,
+          "file": "data/lessons/三下3.5-月球—地球的卫星.md",
+          "knowledge_points": 5,
+          "chars": 3483,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.5-月球—地球的卫星-上课逐字稿.md",
+              "chars": 6571
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.5-月球—地球的卫星-说课稿.md",
+              "chars": 4602
+            }
+          }
+        },
+        {
+          "id": "3.6",
+          "title": "地球的形状",
+          "unit": 3,
+          "file": "data/lessons/三下3.6-地球的形状.md",
+          "knowledge_points": 6,
+          "chars": 3627,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.6-地球的形状-上课逐字稿.md",
+              "chars": 6296
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.6-地球的形状-说课稿.md",
+              "chars": 4699
+            }
+          }
+        },
+        {
+          "id": "3.7",
+          "title": "地球—水的星球",
+          "unit": 3,
+          "file": "data/lessons/三下3.7-地球—水的星球.md",
+          "knowledge_points": 6,
+          "chars": 3246,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.7-地球—水的星球-上课逐字稿.md",
+              "chars": 5971
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.7-地球—水的星球-说课稿.md",
+              "chars": 4596
+            }
+          }
+        },
+        {
+          "id": "3.8",
+          "title": "太阳、月球和地球",
+          "unit": 3,
+          "file": "data/lessons/三下3.8-太阳、月球和地球.md",
+          "knowledge_points": 4,
+          "chars": 3802,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/三下3.8-太阳、月球和地球-上课逐字稿.md",
+              "chars": 7082
+            },
+            "说课稿": {
+              "file": "data/manuscripts/三下3.8-太阳、月球和地球-说课稿.md",
+              "chars": 4895
+            }
+          }
+        }
+      ],
+      "extra_files": {
+        "knowledge_list": "data/三下-知识清单.md",
+        "teaching_plan": "data/三下-教学计划.md"
+      },
+      "card_fields": [
+        "本课知识点",
+        "教材定位",
+        "学情分析",
+        "教学目标（核心素养）",
+        "教学重点",
+        "教学难点",
+        "器材准备",
+        "活动流程（推荐时长）",
+        "当堂检测（含答案）",
+        "板书设计",
+        "课堂小结参考"
+      ],
+      "not_included": [
+        "课本原文与插图",
+        "课件PPT原件与课件图片",
+        "实验视频",
+        "课本页码",
+        "单元小结与科学阅读的独立数据卡",
+        "其他年级、册次、教材版本"
+      ]
+    },
+    {
+      "id": "jkn-4a",
+      "textbook": "教科版小学科学",
+      "grade": "四年级上册",
+      "prefix": "四上",
+      "unit_count": 3,
+      "lesson_count": 24,
+      "units": [
+        {
+          "no": 1,
+          "name": "声音",
+          "lesson_ids": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        {
+          "no": 2,
+          "name": "呼吸与消化",
+          "lesson_ids": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7",
+            "2.8"
+          ]
+        },
+        {
+          "no": 3,
+          "name": "运动和力",
+          "lesson_ids": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6",
+            "3.7",
+            "3.8"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "听听声音",
+          "unit": 1,
+          "file": "data/lessons/四上1.1-听听声音.md",
+          "knowledge_points": 5,
+          "chars": 4144,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.1-听听声音-上课逐字稿.md",
+              "chars": 6576
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.1-听听声音-说课稿.md",
+              "chars": 4637
+            }
+          }
+        },
+        {
+          "id": "1.2",
+          "title": "声音是怎样产生的",
+          "unit": 1,
+          "file": "data/lessons/四上1.2-声音是怎样产生的.md",
+          "knowledge_points": 6,
+          "chars": 4264,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.2-声音是怎样产生的-上课逐字稿.md",
+              "chars": 6451
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.2-声音是怎样产生的-说课稿.md",
+              "chars": 4740
+            }
+          }
+        },
+        {
+          "id": "1.3",
+          "title": "声音是怎样传播的",
+          "unit": 1,
+          "file": "data/lessons/四上1.3-声音是怎样传播的.md",
+          "knowledge_points": 8,
+          "chars": 5210,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.3-声音是怎样传播的-上课逐字稿.md",
+              "chars": 7270
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.3-声音是怎样传播的-说课稿.md",
+              "chars": 4984
+            }
+          }
+        },
+        {
+          "id": "1.4",
+          "title": "我们是怎样听到声音的",
+          "unit": 1,
+          "file": "data/lessons/四上1.4-我们是怎样听到声音的.md",
+          "knowledge_points": 8,
+          "chars": 3888,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.4-我们是怎样听到声音的-上课逐字稿.md",
+              "chars": 6436
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.4-我们是怎样听到声音的-说课稿.md",
+              "chars": 4604
+            }
+          }
+        },
+        {
+          "id": "1.5",
+          "title": "声音的强与弱",
+          "unit": 1,
+          "file": "data/lessons/四上1.5-声音的强与弱.md",
+          "knowledge_points": 4,
+          "chars": 4103,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.5-声音的强与弱-上课逐字稿.md",
+              "chars": 7121
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.5-声音的强与弱-说课稿.md",
+              "chars": 4611
+            }
+          }
+        },
+        {
+          "id": "1.6",
+          "title": "声音的高与低",
+          "unit": 1,
+          "file": "data/lessons/四上1.6-声音的高与低.md",
+          "knowledge_points": 7,
+          "chars": 4545,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.6-声音的高与低-上课逐字稿.md",
+              "chars": 6904
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.6-声音的高与低-说课稿.md",
+              "chars": 4888
+            }
+          }
+        },
+        {
+          "id": "1.7",
+          "title": "让弦发出高低不同的声音",
+          "unit": 1,
+          "file": "data/lessons/四上1.7-让弦发出高低不同的声音.md",
+          "knowledge_points": 5,
+          "chars": 3804,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.7-让弦发出高低不同的声音-上课逐字稿.md",
+              "chars": 6599
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.7-让弦发出高低不同的声音-说课稿.md",
+              "chars": 4579
+            }
+          }
+        },
+        {
+          "id": "1.8",
+          "title": "制作我的小乐器",
+          "unit": 1,
+          "file": "data/lessons/四上1.8-制作我的小乐器.md",
+          "knowledge_points": 5,
+          "chars": 3068,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上1.8-制作我的小乐器-上课逐字稿.md",
+              "chars": 6702
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上1.8-制作我的小乐器-说课稿.md",
+              "chars": 4683
+            }
+          }
+        },
+        {
+          "id": "2.1",
+          "title": "感受我们的呼吸",
+          "unit": 2,
+          "file": "data/lessons/四上2.1-感受我们的呼吸.md",
+          "knowledge_points": 8,
+          "chars": 4094,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.1-感受我们的呼吸-上课逐字稿.md",
+              "chars": 6925
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.1-感受我们的呼吸-说课稿.md",
+              "chars": 4821
+            }
+          }
+        },
+        {
+          "id": "2.2",
+          "title": "呼吸与健康生活",
+          "unit": 2,
+          "file": "data/lessons/四上2.2-呼吸与健康生活.md",
+          "knowledge_points": 5,
+          "chars": 4796,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.2-呼吸与健康生活-上课逐字稿.md",
+              "chars": 7800
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.2-呼吸与健康生活-说课稿.md",
+              "chars": 5328
+            }
+          }
+        },
+        {
+          "id": "2.3",
+          "title": "测量肺活量",
+          "unit": 2,
+          "file": "data/lessons/四上2.3-测量肺活量.md",
+          "knowledge_points": 5,
+          "chars": 4234,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.3-测量肺活量-上课逐字稿.md",
+              "chars": 6876
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.3-测量肺活量-说课稿.md",
+              "chars": 4771
+            }
+          }
+        },
+        {
+          "id": "2.4",
+          "title": "一天的食物",
+          "unit": 2,
+          "file": "data/lessons/四上2.4-一天的食物.md",
+          "knowledge_points": 5,
+          "chars": 4366,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.4-一天的食物-上课逐字稿.md",
+              "chars": 7057
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.4-一天的食物-说课稿.md",
+              "chars": 4878
+            }
+          }
+        },
+        {
+          "id": "2.5",
+          "title": "食物中的营养",
+          "unit": 2,
+          "file": "data/lessons/四上2.5-食物中的营养.md",
+          "knowledge_points": 9,
+          "chars": 5151,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.5-食物中的营养-上课逐字稿.md",
+              "chars": 7059
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.5-食物中的营养-说课稿.md",
+              "chars": 5028
+            }
+          }
+        },
+        {
+          "id": "2.6",
+          "title": "营养要均衡",
+          "unit": 2,
+          "file": "data/lessons/四上2.6-营养要均衡.md",
+          "knowledge_points": 6,
+          "chars": 4630,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.6-营养要均衡-上课逐字稿.md",
+              "chars": 6997
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.6-营养要均衡-说课稿.md",
+              "chars": 4852
+            }
+          }
+        },
+        {
+          "id": "2.7",
+          "title": "食物在口腔里的变化",
+          "unit": 2,
+          "file": "data/lessons/四上2.7-食物在口腔里的变化.md",
+          "knowledge_points": 9,
+          "chars": 4933,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.7-食物在口腔里的变化-上课逐字稿.md",
+              "chars": 6878
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.7-食物在口腔里的变化-说课稿.md",
+              "chars": 4897
+            }
+          }
+        },
+        {
+          "id": "2.8",
+          "title": "食物在身体里的旅行",
+          "unit": 2,
+          "file": "data/lessons/四上2.8-食物在身体里的旅行.md",
+          "knowledge_points": 5,
+          "chars": 5527,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上2.8-食物在身体里的旅行-上课逐字稿.md",
+              "chars": 7929
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上2.8-食物在身体里的旅行-说课稿.md",
+              "chars": 5175
+            }
+          }
+        },
+        {
+          "id": "3.1",
+          "title": "让小车运动起来",
+          "unit": 3,
+          "file": "data/lessons/四上3.1-让小车运动起来.md",
+          "knowledge_points": 9,
+          "chars": 4480,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.1-让小车运动起来-上课逐字稿.md",
+              "chars": 6623
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.1-让小车运动起来-说课稿.md",
+              "chars": 4725
+            }
+          }
+        },
+        {
+          "id": "3.2",
+          "title": "用气球驱动小车",
+          "unit": 3,
+          "file": "data/lessons/四上3.2-用气球驱动小车.md",
+          "knowledge_points": 9,
+          "chars": 4437,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.2-用气球驱动小车-上课逐字稿.md",
+              "chars": 6873
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.2-用气球驱动小车-说课稿.md",
+              "chars": 4909
+            }
+          }
+        },
+        {
+          "id": "3.3",
+          "title": "用橡皮筋驱动小车",
+          "unit": 3,
+          "file": "data/lessons/四上3.3-用橡皮筋驱动小车.md",
+          "knowledge_points": 9,
+          "chars": 5078,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.3-用橡皮筋驱动小车-上课逐字稿.md",
+              "chars": 6865
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.3-用橡皮筋驱动小车-说课稿.md",
+              "chars": 5086
+            }
+          }
+        },
+        {
+          "id": "3.4",
+          "title": "弹簧测力计",
+          "unit": 3,
+          "file": "data/lessons/四上3.4-弹簧测力计.md",
+          "knowledge_points": 9,
+          "chars": 5068,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.4-弹簧测力计-上课逐字稿.md",
+              "chars": 7229
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.4-弹簧测力计-说课稿.md",
+              "chars": 5063
+            }
+          }
+        },
+        {
+          "id": "3.5",
+          "title": "运动与摩擦力",
+          "unit": 3,
+          "file": "data/lessons/四上3.5-运动与摩擦力.md",
+          "knowledge_points": 9,
+          "chars": 4792,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.5-运动与摩擦力-上课逐字稿.md",
+              "chars": 6672
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.5-运动与摩擦力-说课稿.md",
+              "chars": 4916
+            }
+          }
+        },
+        {
+          "id": "3.6",
+          "title": "运动的小车",
+          "unit": 3,
+          "file": "data/lessons/四上3.6-运动的小车.md",
+          "knowledge_points": 9,
+          "chars": 4846,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.6-运动的小车-上课逐字稿.md",
+              "chars": 7436
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.6-运动的小车-说课稿.md",
+              "chars": 5088
+            }
+          }
+        },
+        {
+          "id": "3.7",
+          "title": "设计制作小车（一）",
+          "unit": 3,
+          "file": "data/lessons/四上3.7-设计制作小车（一）.md",
+          "knowledge_points": 9,
+          "chars": 3824,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.7-设计制作小车（一）-上课逐字稿.md",
+              "chars": 6944
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.7-设计制作小车（一）-说课稿.md",
+              "chars": 4760
+            }
+          }
+        },
+        {
+          "id": "3.8",
+          "title": "设计制作小车（二）",
+          "unit": 3,
+          "file": "data/lessons/四上3.8-设计制作小车（二）.md",
+          "knowledge_points": 7,
+          "chars": 3528,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四上3.8-设计制作小车（二）-上课逐字稿.md",
+              "chars": 7170
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四上3.8-设计制作小车（二）-说课稿.md",
+              "chars": 4916
+            }
+          }
+        }
+      ],
+      "extra_files": {
+        "knowledge_list": "data/四上-知识清单.md",
+        "teaching_plan": "data/四上-教学计划.md"
+      },
+      "card_fields": [
+        "本课知识点",
+        "教材定位",
+        "学情分析",
+        "教学目标（核心素养）",
+        "教学重点",
+        "教学难点",
+        "器材准备",
+        "活动流程（推荐时长）",
+        "当堂检测（含答案）",
+        "板书设计",
+        "课堂小结参考"
+      ],
+      "not_included": [
+        "课本原文与插图",
+        "课件PPT原件与课件图片",
+        "实验视频",
+        "课本页码",
+        "单元小结与科学阅读的独立数据卡",
+        "其他年级、册次、教材版本"
+      ]
+    },
+    {
+      "id": "jkn-4b",
+      "textbook": "教科版小学科学",
+      "grade": "四年级下册",
+      "prefix": "四下",
+      "unit_count": 3,
+      "lesson_count": 24,
+      "units": [
+        {
+          "no": 1,
+          "name": "植物的生长变化",
+          "lesson_ids": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        {
+          "no": 2,
+          "name": "电路",
+          "lesson_ids": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7",
+            "2.8"
+          ]
+        },
+        {
+          "no": 3,
+          "name": "岩石与土壤",
+          "lesson_ids": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6",
+            "3.7",
+            "3.8"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "种子里孕育着新生命",
+          "unit": 1,
+          "file": "data/lessons/四下1.1-种子里孕育着新生命.md",
+          "knowledge_points": 6,
+          "chars": 4173,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.1-种子里孕育着新生命-上课逐字稿.md",
+              "chars": 7199
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.1-种子里孕育着新生命-说课稿.md",
+              "chars": 4828
+            }
+          }
+        },
+        {
+          "id": "1.2",
+          "title": "种植凤仙花",
+          "unit": 1,
+          "file": "data/lessons/四下1.2-种植凤仙花.md",
+          "knowledge_points": 7,
+          "chars": 4315,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.2-种植凤仙花-上课逐字稿.md",
+              "chars": 7557
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.2-种植凤仙花-说课稿.md",
+              "chars": 5177
+            }
+          }
+        },
+        {
+          "id": "1.3",
+          "title": "种子长出了根",
+          "unit": 1,
+          "file": "data/lessons/四下1.3-种子长出了根.md",
+          "knowledge_points": 7,
+          "chars": 4155,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.3-种子长出了根-上课逐字稿.md",
+              "chars": 7812
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.3-种子长出了根-说课稿.md",
+              "chars": 5177
+            }
+          }
+        },
+        {
+          "id": "1.4",
+          "title": "茎和叶",
+          "unit": 1,
+          "file": "data/lessons/四下1.4-茎和叶.md",
+          "knowledge_points": 9,
+          "chars": 4243,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.4-茎和叶-上课逐字稿.md",
+              "chars": 7227
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.4-茎和叶-说课稿.md",
+              "chars": 5001
+            }
+          }
+        },
+        {
+          "id": "1.5",
+          "title": "凤仙花开花了",
+          "unit": 1,
+          "file": "data/lessons/四下1.5-凤仙花开花了.md",
+          "knowledge_points": 9,
+          "chars": 3369,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.5-凤仙花开花了-上课逐字稿.md",
+              "chars": 6769
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.5-凤仙花开花了-说课稿.md",
+              "chars": 4771
+            }
+          }
+        },
+        {
+          "id": "1.6",
+          "title": "果实和种子",
+          "unit": 1,
+          "file": "data/lessons/四下1.6-果实和种子.md",
+          "knowledge_points": 7,
+          "chars": 4375,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.6-果实和种子-上课逐字稿.md",
+              "chars": 7607
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.6-果实和种子-说课稿.md",
+              "chars": 5127
+            }
+          }
+        },
+        {
+          "id": "1.7",
+          "title": "种子的传播",
+          "unit": 1,
+          "file": "data/lessons/四下1.7-种子的传播.md",
+          "knowledge_points": 6,
+          "chars": 4111,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.7-种子的传播-上课逐字稿.md",
+              "chars": 7244
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.7-种子的传播-说课稿.md",
+              "chars": 4825
+            }
+          }
+        },
+        {
+          "id": "1.8",
+          "title": "凤仙花的一生",
+          "unit": 1,
+          "file": "data/lessons/四下1.8-凤仙花的一生.md",
+          "knowledge_points": 5,
+          "chars": 5254,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下1.8-凤仙花的一生-上课逐字稿.md",
+              "chars": 9070
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下1.8-凤仙花的一生-说课稿.md",
+              "chars": 5455
+            }
+          }
+        },
+        {
+          "id": "2.1",
+          "title": "电和我们的生活",
+          "unit": 2,
+          "file": "data/lessons/四下2.1-电和我们的生活.md",
+          "knowledge_points": 9,
+          "chars": 4010,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.1-电和我们的生活-上课逐字稿.md",
+              "chars": 6777
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.1-电和我们的生活-说课稿.md",
+              "chars": 4955
+            }
+          }
+        },
+        {
+          "id": "2.2",
+          "title": "点亮小灯泡",
+          "unit": 2,
+          "file": "data/lessons/四下2.2-点亮小灯泡.md",
+          "knowledge_points": 6,
+          "chars": 4010,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.2-点亮小灯泡-上课逐字稿.md",
+              "chars": 7267
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.2-点亮小灯泡-说课稿.md",
+              "chars": 5014
+            }
+          }
+        },
+        {
+          "id": "2.3",
+          "title": "简易电路",
+          "unit": 2,
+          "file": "data/lessons/四下2.3-简易电路.md",
+          "knowledge_points": 6,
+          "chars": 3535,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.3-简易电路-上课逐字稿.md",
+              "chars": 6730
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.3-简易电路-说课稿.md",
+              "chars": 4621
+            }
+          }
+        },
+        {
+          "id": "2.4",
+          "title": "电路出故障了",
+          "unit": 2,
+          "file": "data/lessons/四下2.4-电路出故障了.md",
+          "knowledge_points": 7,
+          "chars": 4306,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.4-电路出故障了-上课逐字稿.md",
+              "chars": 7185
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.4-电路出故障了-说课稿.md",
+              "chars": 4819
+            }
+          }
+        },
+        {
+          "id": "2.5",
+          "title": "里面是怎样连接的",
+          "unit": 2,
+          "file": "data/lessons/四下2.5-里面是怎样连接的.md",
+          "knowledge_points": 4,
+          "chars": 2712,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.5-里面是怎样连接的-上课逐字稿.md",
+              "chars": 5932
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.5-里面是怎样连接的-说课稿.md",
+              "chars": 4493
+            }
+          }
+        },
+        {
+          "id": "2.6",
+          "title": "导体和绝缘体",
+          "unit": 2,
+          "file": "data/lessons/四下2.6-导体和绝缘体.md",
+          "knowledge_points": 9,
+          "chars": 4060,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.6-导体和绝缘体-上课逐字稿.md",
+              "chars": 6653
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.6-导体和绝缘体-说课稿.md",
+              "chars": 5031
+            }
+          }
+        },
+        {
+          "id": "2.7",
+          "title": "电路中的开关",
+          "unit": 2,
+          "file": "data/lessons/四下2.7-电路中的开关.md",
+          "knowledge_points": 7,
+          "chars": 3565,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.7-电路中的开关-上课逐字稿.md",
+              "chars": 6623
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.7-电路中的开关-说课稿.md",
+              "chars": 4710
+            }
+          }
+        },
+        {
+          "id": "2.8",
+          "title": "模拟安装照明电路",
+          "unit": 2,
+          "file": "data/lessons/四下2.8-模拟安装照明电路.md",
+          "knowledge_points": 9,
+          "chars": 3527,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下2.8-模拟安装照明电路-上课逐字稿.md",
+              "chars": 7159
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下2.8-模拟安装照明电路-说课稿.md",
+              "chars": 4756
+            }
+          }
+        },
+        {
+          "id": "3.1",
+          "title": "岩石和土壤的故事",
+          "unit": 3,
+          "file": "data/lessons/四下3.1-岩石和土壤的故事.md",
+          "knowledge_points": 7,
+          "chars": 4288,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.1-岩石和土壤的故事-上课逐字稿.md",
+              "chars": 7465
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.1-岩石和土壤的故事-说课稿.md",
+              "chars": 4961
+            }
+          }
+        },
+        {
+          "id": "3.2",
+          "title": "认识几种常见的岩石",
+          "unit": 3,
+          "file": "data/lessons/四下3.2-认识几种常见的岩石.md",
+          "knowledge_points": 8,
+          "chars": 3981,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.2-认识几种常见的岩石-上课逐字稿.md",
+              "chars": 7128
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.2-认识几种常见的岩石-说课稿.md",
+              "chars": 5019
+            }
+          }
+        },
+        {
+          "id": "3.3",
+          "title": "岩石的组成",
+          "unit": 3,
+          "file": "data/lessons/四下3.3-岩石的组成.md",
+          "knowledge_points": 9,
+          "chars": 5094,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.3-岩石的组成-上课逐字稿.md",
+              "chars": 7389
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.3-岩石的组成-说课稿.md",
+              "chars": 5042
+            }
+          }
+        },
+        {
+          "id": "3.4",
+          "title": "制作岩石和矿物标本",
+          "unit": 3,
+          "file": "data/lessons/四下3.4-制作岩石和矿物标本.md",
+          "knowledge_points": 8,
+          "chars": 4102,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.4-制作岩石和矿物标本-上课逐字稿.md",
+              "chars": 7093
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.4-制作岩石和矿物标本-说课稿.md",
+              "chars": 4896
+            }
+          }
+        },
+        {
+          "id": "3.5",
+          "title": "岩石、沙和黏土",
+          "unit": 3,
+          "file": "data/lessons/四下3.5-岩石、沙和黏土.md",
+          "knowledge_points": 9,
+          "chars": 4266,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.5-岩石、沙和黏土-上课逐字稿.md",
+              "chars": 7524
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.5-岩石、沙和黏土-说课稿.md",
+              "chars": 5203
+            }
+          }
+        },
+        {
+          "id": "3.6",
+          "title": "观察土壤",
+          "unit": 3,
+          "file": "data/lessons/四下3.6-观察土壤.md",
+          "knowledge_points": 7,
+          "chars": 4541,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.6-观察土壤-上课逐字稿.md",
+              "chars": 8013
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.6-观察土壤-说课稿.md",
+              "chars": 5051
+            }
+          }
+        },
+        {
+          "id": "3.7",
+          "title": "比较不同的土壤",
+          "unit": 3,
+          "file": "data/lessons/四下3.7-比较不同的土壤.md",
+          "knowledge_points": 3,
+          "chars": 3074,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.7-比较不同的土壤-上课逐字稿.md",
+              "chars": 6141
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.7-比较不同的土壤-说课稿.md",
+              "chars": 4659
+            }
+          }
+        },
+        {
+          "id": "3.8",
+          "title": "岩石、土壤和我们",
+          "unit": 3,
+          "file": "data/lessons/四下3.8-岩石、土壤和我们.md",
+          "knowledge_points": 7,
+          "chars": 4687,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/四下3.8-岩石、土壤和我们-上课逐字稿.md",
+              "chars": 7911
+            },
+            "说课稿": {
+              "file": "data/manuscripts/四下3.8-岩石、土壤和我们-说课稿.md",
+              "chars": 5063
+            }
+          }
+        }
+      ],
+      "extra_files": {
+        "knowledge_list": "data/四下-知识清单.md",
+        "teaching_plan": "data/四下-教学计划.md"
+      },
+      "card_fields": [
+        "本课知识点",
+        "教材定位",
+        "学情分析",
+        "教学目标（核心素养）",
+        "教学重点",
+        "教学难点",
+        "器材准备",
+        "活动流程（推荐时长）",
+        "当堂检测（含答案）",
+        "板书设计",
+        "课堂小结参考"
+      ],
+      "not_included": [
+        "课本原文与插图",
+        "课件PPT原件与课件图片",
+        "实验视频",
+        "课本页码",
+        "单元小结与科学阅读的独立数据卡",
+        "其他年级、册次、教材版本"
+      ]
+    },
+    {
+      "id": "jkn-5b",
+      "textbook": "教科版小学科学",
+      "grade": "五年级下册",
+      "prefix": "五下",
+      "unit_count": 4,
+      "lesson_count": 28,
+      "units": [
+        {
+          "no": 1,
+          "name": "生物与环境",
+          "lesson_ids": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7"
+          ]
+        },
+        {
+          "no": 2,
+          "name": "船的研究",
+          "lesson_ids": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7"
+          ]
+        },
+        {
+          "no": 3,
+          "name": "环境与我们",
+          "lesson_ids": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6",
+            "3.7"
+          ]
+        },
+        {
+          "no": 4,
+          "name": "热",
+          "lesson_ids": [
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.4",
+            "4.5",
+            "4.6",
+            "4.7"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "种子发芽实验",
+          "unit": 1,
+          "file": "data/lessons/五下1.1-种子发芽实验.md",
+          "knowledge_points": 5,
+          "chars": 4477,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.1-种子发芽实验-上课逐字稿.md",
+              "chars": 6613
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.1-种子发芽实验-说课稿.md",
+              "chars": 5206
+            }
+          }
+        },
+        {
+          "id": "1.2",
+          "title": "比较种子发芽实验",
+          "unit": 1,
+          "file": "data/lessons/五下1.2-比较种子发芽实验.md",
+          "knowledge_points": 4,
+          "chars": 4072,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.2-比较种子发芽实验-上课逐字稿.md",
+              "chars": 6684
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.2-比较种子发芽实验-说课稿.md",
+              "chars": 5372
+            }
+          }
+        },
+        {
+          "id": "1.3",
+          "title": "绿豆苗的生长",
+          "unit": 1,
+          "file": "data/lessons/五下1.3-绿豆苗的生长.md",
+          "knowledge_points": 5,
+          "chars": 4511,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.3-绿豆苗的生长-上课逐字稿.md",
+              "chars": 7350
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.3-绿豆苗的生长-说课稿.md",
+              "chars": 5246
+            }
+          }
+        },
+        {
+          "id": "1.4",
+          "title": "蚯蚓的选择",
+          "unit": 1,
+          "file": "data/lessons/五下1.4-蚯蚓的选择.md",
+          "knowledge_points": 9,
+          "chars": 3031,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.4-蚯蚓的选择-上课逐字稿.md",
+              "chars": 6724
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.4-蚯蚓的选择-说课稿.md",
+              "chars": 4926
+            }
+          }
+        },
+        {
+          "id": "1.5",
+          "title": "当环境改变了",
+          "unit": 1,
+          "file": "data/lessons/五下1.5-当环境改变了.md",
+          "knowledge_points": 4,
+          "chars": 4610,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.5-当环境改变了-上课逐字稿.md",
+              "chars": 6724
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.5-当环境改变了-说课稿.md",
+              "chars": 5015
+            }
+          }
+        },
+        {
+          "id": "1.6",
+          "title": "食物链和食物网",
+          "unit": 1,
+          "file": "data/lessons/五下1.6-食物链和食物网.md",
+          "knowledge_points": 5,
+          "chars": 3958,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.6-食物链和食物网-上课逐字稿.md",
+              "chars": 7231
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.6-食物链和食物网-说课稿.md",
+              "chars": 4995
+            }
+          }
+        },
+        {
+          "id": "1.7",
+          "title": "设计和制作生态瓶",
+          "unit": 1,
+          "file": "data/lessons/五下1.7-设计和制作生态瓶.md",
+          "knowledge_points": 5,
+          "chars": 4573,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下1.7-设计和制作生态瓶-上课逐字稿.md",
+              "chars": 7239
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下1.7-设计和制作生态瓶-说课稿.md",
+              "chars": 4928
+            }
+          }
+        },
+        {
+          "id": "2.1",
+          "title": "船的历史",
+          "unit": 2,
+          "file": "data/lessons/五下2.1-船的历史.md",
+          "knowledge_points": 3,
+          "chars": 2746,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.1-船的历史-上课逐字稿.md",
+              "chars": 6761
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.1-船的历史-说课稿.md",
+              "chars": 4630
+            }
+          }
+        },
+        {
+          "id": "2.2",
+          "title": "用浮的材料造船",
+          "unit": 2,
+          "file": "data/lessons/五下2.2-用浮的材料造船.md",
+          "knowledge_points": 5,
+          "chars": 2693,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.2-用浮的材料造船-上课逐字稿.md",
+              "chars": 6547
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.2-用浮的材料造船-说课稿.md",
+              "chars": 4628
+            }
+          }
+        },
+        {
+          "id": "2.3",
+          "title": "用沉的材料造船",
+          "unit": 2,
+          "file": "data/lessons/五下2.3-用沉的材料造船.md",
+          "knowledge_points": 5,
+          "chars": 4794,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.3-用沉的材料造船-上课逐字稿.md",
+              "chars": 7315
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.3-用沉的材料造船-说课稿.md",
+              "chars": 5345
+            }
+          }
+        },
+        {
+          "id": "2.4",
+          "title": "增加船的载重量",
+          "unit": 2,
+          "file": "data/lessons/五下2.4-增加船的载重量.md",
+          "knowledge_points": 3,
+          "chars": 4186,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.4-增加船的载重量-上课逐字稿.md",
+              "chars": 7096
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.4-增加船的载重量-说课稿.md",
+              "chars": 4974
+            }
+          }
+        },
+        {
+          "id": "2.5",
+          "title": "给船装上动力",
+          "unit": 2,
+          "file": "data/lessons/五下2.5-给船装上动力.md",
+          "knowledge_points": 5,
+          "chars": 4487,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.5-给船装上动力-上课逐字稿.md",
+              "chars": 7252
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.5-给船装上动力-说课稿.md",
+              "chars": 5216
+            }
+          }
+        },
+        {
+          "id": "2.6",
+          "title": "设计我们的小船",
+          "unit": 2,
+          "file": "data/lessons/五下2.6-设计我们的小船.md",
+          "knowledge_points": 2,
+          "chars": 3189,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.6-设计我们的小船-上课逐字稿.md",
+              "chars": 6842
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.6-设计我们的小船-说课稿.md",
+              "chars": 4575
+            }
+          }
+        },
+        {
+          "id": "2.7",
+          "title": "制作与调试我们的小船",
+          "unit": 2,
+          "file": "data/lessons/五下2.7-制作与调试我们的小船.md",
+          "knowledge_points": 5,
+          "chars": 3662,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下2.7-制作与调试我们的小船-上课逐字稿.md",
+              "chars": 6440
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下2.7-制作与调试我们的小船-说课稿.md",
+              "chars": 4906
+            }
+          }
+        },
+        {
+          "id": "3.1",
+          "title": "地球——宇宙的奇迹",
+          "unit": 3,
+          "file": "data/lessons/五下3.1-地球——宇宙的奇迹.md",
+          "knowledge_points": 6,
+          "chars": 4536,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.1-地球——宇宙的奇迹-上课逐字稿.md",
+              "chars": 7351
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.1-地球——宇宙的奇迹-说课稿.md",
+              "chars": 5063
+            }
+          }
+        },
+        {
+          "id": "3.2",
+          "title": "我们面临的环境问题",
+          "unit": 3,
+          "file": "data/lessons/五下3.2-我们面临的环境问题.md",
+          "knowledge_points": 5,
+          "chars": 3769,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.2-我们面临的环境问题-上课逐字稿.md",
+              "chars": 7059
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.2-我们面临的环境问题-说课稿.md",
+              "chars": 4609
+            }
+          }
+        },
+        {
+          "id": "3.3",
+          "title": "珍惜水资源",
+          "unit": 3,
+          "file": "data/lessons/五下3.3-珍惜水资源.md",
+          "knowledge_points": 7,
+          "chars": 6040,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.3-珍惜水资源-上课逐字稿.md",
+              "chars": 6822
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.3-珍惜水资源-说课稿.md",
+              "chars": 5201
+            }
+          }
+        },
+        {
+          "id": "3.4",
+          "title": "解决垃圾问题",
+          "unit": 3,
+          "file": "data/lessons/五下3.4-解决垃圾问题.md",
+          "knowledge_points": 6,
+          "chars": 4847,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.4-解决垃圾问题-上课逐字稿.md",
+              "chars": 7653
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.4-解决垃圾问题-说课稿.md",
+              "chars": 5009
+            }
+          }
+        },
+        {
+          "id": "3.5",
+          "title": "合理利用能源",
+          "unit": 3,
+          "file": "data/lessons/五下3.5-合理利用能源.md",
+          "knowledge_points": 8,
+          "chars": 4475,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.5-合理利用能源-上课逐字稿.md",
+              "chars": 6452
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.5-合理利用能源-说课稿.md",
+              "chars": 5063
+            }
+          }
+        },
+        {
+          "id": "3.6",
+          "title": "让资源再生",
+          "unit": 3,
+          "file": "data/lessons/五下3.6-让资源再生.md",
+          "knowledge_points": 6,
+          "chars": 4403,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.6-让资源再生-上课逐字稿.md",
+              "chars": 7034
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.6-让资源再生-说课稿.md",
+              "chars": 4761
+            }
+          }
+        },
+        {
+          "id": "3.7",
+          "title": "分析一个实际的环境问题",
+          "unit": 3,
+          "file": "data/lessons/五下3.7-分析一个实际的环境问题.md",
+          "knowledge_points": 6,
+          "chars": 4524,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下3.7-分析一个实际的环境问题-上课逐字稿.md",
+              "chars": 6785
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下3.7-分析一个实际的环境问题-说课稿.md",
+              "chars": 4893
+            }
+          }
+        },
+        {
+          "id": "4.1",
+          "title": "温度与水的变化",
+          "unit": 4,
+          "file": "data/lessons/五下4.1-温度与水的变化.md",
+          "knowledge_points": 7,
+          "chars": 7346,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.1-温度与水的变化-上课逐字稿.md",
+              "chars": 7622
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.1-温度与水的变化-说课稿.md",
+              "chars": 6072
+            }
+          }
+        },
+        {
+          "id": "4.2",
+          "title": "水的蒸发和凝结",
+          "unit": 4,
+          "file": "data/lessons/五下4.2-水的蒸发和凝结.md",
+          "knowledge_points": 8,
+          "chars": 4856,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.2-水的蒸发和凝结-上课逐字稿.md",
+              "chars": 6903
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.2-水的蒸发和凝结-说课稿.md",
+              "chars": 5576
+            }
+          }
+        },
+        {
+          "id": "4.3",
+          "title": "温度不同的物体相互接触",
+          "unit": 4,
+          "file": "data/lessons/五下4.3-温度不同的物体相互接触.md",
+          "knowledge_points": 6,
+          "chars": 4526,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.3-温度不同的物体相互接触-上课逐字稿.md",
+              "chars": 7343
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.3-温度不同的物体相互接触-说课稿.md",
+              "chars": 5483
+            }
+          }
+        },
+        {
+          "id": "4.4",
+          "title": "热在金属中的传递",
+          "unit": 4,
+          "file": "data/lessons/五下4.4-热在金属中的传递.md",
+          "knowledge_points": 5,
+          "chars": 4516,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.4-热在金属中的传递-上课逐字稿.md",
+              "chars": 7080
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.4-热在金属中的传递-说课稿.md",
+              "chars": 5250
+            }
+          }
+        },
+        {
+          "id": "4.5",
+          "title": "热在水中的传递",
+          "unit": 4,
+          "file": "data/lessons/五下4.5-热在水中的传递.md",
+          "knowledge_points": 6,
+          "chars": 4474,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.5-热在水中的传递-上课逐字稿.md",
+              "chars": 6924
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.5-热在水中的传递-说课稿.md",
+              "chars": 5492
+            }
+          }
+        },
+        {
+          "id": "4.6",
+          "title": "哪个传热快",
+          "unit": 4,
+          "file": "data/lessons/五下4.6-哪个传热快.md",
+          "knowledge_points": 7,
+          "chars": 4653,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.6-哪个传热快-上课逐字稿.md",
+              "chars": 6502
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.6-哪个传热快-说课稿.md",
+              "chars": 5091
+            }
+          }
+        },
+        {
+          "id": "4.7",
+          "title": "做个保温杯",
+          "unit": 4,
+          "file": "data/lessons/五下4.7-做个保温杯.md",
+          "knowledge_points": 6,
+          "chars": 4658,
+          "manuscripts": {
+            "逐字稿": {
+              "file": "data/manuscripts/五下4.7-做个保温杯-上课逐字稿.md",
+              "chars": 7298
+            },
+            "说课稿": {
+              "file": "data/manuscripts/五下4.7-做个保温杯-说课稿.md",
+              "chars": 4992
+            }
+          }
+        }
+      ],
+      "extra_files": {
+        "knowledge_list": "data/五下-知识清单.md",
+        "teaching_plan": "data/五下-教学计划.md"
+      },
+      "card_fields": [
+        "本课知识点",
+        "教材定位",
+        "学情分析",
+        "教学目标（核心素养）",
+        "教学重点",
+        "教学难点",
+        "器材准备",
+        "活动流程（推荐时长）",
+        "当堂检测（含答案）",
+        "板书设计",
+        "课堂小结参考"
+      ],
+      "not_included": [
+        "课本原文与插图",
+        "课件PPT原件与课件图片",
+        "实验视频",
+        "课本页码",
+        "单元小结与科学阅读的独立数据卡",
+        "其他年级、册次、教材版本"
       ]
     }
   ],
   "not_covered": {
-    "other_grades": "未收录",
-    "other_editions": "未收录（仅教科版五上）",
+    "other_grades": "未收录（三上、四上以外的其他册次未收录；已收录三下/四上/四下/五上/五下）",
+    "other_editions": "未收录（仅教科版）",
     "behavior": "遇到未收录的册次/课题时，按课标通用设计并在文首标注「未收录，教材依据待核对」，不得编造单元名与页码"
   },
-  "source": "2026秋教科版五上教师资料包：教学工作计划及进度表 / 全册知识点整理 / 28课时教学设计 / 课时作业",
+  "source": "教科版小学科学教师资料包（五上 2026 秋修订版 / 三下精品教案集与知识点 / 四上全册教案与单元知识梳理 / 四下全册教学设计与知识清单 / 五下新版全册教案与单元知识点）",
   "usage_boundary": "仅供教师个人备课与教研使用，不得转售或作为商品内容二次分发",
-  "total_knowledge_points": 196,
-  "manuscripts_total": 56,
-  "notes": "v0.9.0：内置 28 课 × 2 篇（上课逐字稿 / 说课稿）AI 原创现成稿，网页版与桌面版直接用，无需填 Key、不调用模型。"
+  "total_knowledge_points": 804,
+  "manuscripts_total": 256,
+  "lessons_total": 128,
+  "notes": "v1.0.0：内置 5 个册次 128 课 × 2 篇（上课逐字稿 / 说课稿）共 256 篇现成稿，网页版与桌面版直接用，无需填 Key、不调用模型。"
 }

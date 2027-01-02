@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小学科学 · 网页出稿台（教科版五上）</title>
+<title>小学科学 · 网页出稿台（教科版 · 五个册次）</title>
 <link rel="icon" href="data:,">
 <style>
   :root{
@@ -146,8 +146,9 @@
 
   <div class="card" id="form">
     <div class="row">
-      <label>选课</label>
+      <label>册次与选课</label>
       <div class="inline">
+        <select id="edition" title="选择册次"></select>
         <select id="unit"></select>
         <select id="lesson"></select>
         <button class="ghost" id="cardBtn" title="看看网页知识库里这一课存了什么">看这一课的数据卡</button>
@@ -164,7 +165,7 @@
       <button class="primary" id="genBtn">打开现成稿</button>
       <span class="status" id="status">选好课和稿型，稿子会自动打开</span>
     </div>
-    <p class="hint">每一课都备好了 <b>2 篇现成稿</b>：1 篇「上课逐字稿」（40 分钟有学生的课堂，含师原话、预设回答、追问、过渡语）+ 1 篇「说课稿」（八段式）。全部是提前写好的原创稿、内置在网页里，点开即读，不填 Key、不调用模型；可一键复制、下载 .md 或打印 / 存 PDF。</p>
+    <p class="hint">每一课都备好了 <b>2 篇现成稿</b>：1 篇「上课逐字稿」（40 分钟有学生的课堂，含师原话、预设回答、追问、过渡语）+ 1 篇「说课稿」（八段式）。已内置 <b>三下、四上、四下、五上、五下</b> 五个册次共 128 课 256 篇，全部是提前写好的原创稿、内置在网页里，选册次、选课即读，不填 Key、不调用模型；可一键复制、下载 .md 或打印 / 存 PDF。</p>
   </div>
 
   <div class="card">
@@ -213,9 +214,11 @@
   var $ = function(id){ return document.getElementById(id); };
 
   var state = {
-    manifest: null, kind: "逐字稿", text: "", lastLesson: null, view: "render", shell: null,
+    manifest: null, ed: null, kind: "逐字稿", text: "", lastLesson: null, view: "render", shell: null,
     cards: {}, loading: false, loadSeq: 0
   };
+  var ED_ORDER = ["三下", "四上", "四下", "五上", "五下"];
+  function edPrefix(ed){ return (ed && (ed.prefix || "")) || "五上"; }
 
   // ---------- 通用 ----------
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
@@ -290,22 +293,30 @@
     return fetchText("../data/manifest.json").then(function(t){ return JSON.parse(t); });
   }
   function loadCard(lesson){
-    if (state.cards[lesson.id]) return Promise.resolve(state.cards[lesson.id]);
-    return fetchText("../" + encPath(lesson.file)).then(function(t){ state.cards[lesson.id] = t; return t; });
+    var key = (state.ed ? state.ed.id : "") + "/" + lesson.id;
+    if (state.cards[key]) return Promise.resolve(state.cards[key]);
+    return fetchText("../" + encPath(lesson.file)).then(function(t){ state.cards[key] = t; return t; });
   }
 
   function manifestView(m){
-    var ed = m.editions[0];
-    var total = 0;
-    var lessons = ed.lessons.map(function(x){
-      var ms = x.manuscripts || {};
-      Object.keys(ms).forEach(function(k){ if (ms[k] && ms[k].file) total++; });
-      return { id: x.id, title: x.title, unit: x.unit, file: x.file, knowledge_points: x.knowledge_points, chars: x.chars, manuscripts: ms };
+    var eds = (m.editions || []).map(function(ed){
+      var total = 0;
+      var lessons = (ed.lessons || []).map(function(x){
+        var ms = x.manuscripts || {};
+        Object.keys(ms).forEach(function(k){ if (ms[k] && ms[k].file) total++; });
+        return { id: x.id, title: x.title, unit: x.unit, file: x.file, knowledge_points: x.knowledge_points, chars: x.chars, manuscripts: ms };
+      });
+      return {
+        id: ed.id || "", textbook: ed.textbook || "", grade: ed.grade || "", prefix: ed.prefix || "",
+        units: ed.units || [], lessons: lessons, not_included: ed.not_included || [], manuscripts_total: total
+      };
     });
+    var totalMs = 0, totalLs = 0;
+    eds.forEach(function(e){ totalMs += e.manuscripts_total; totalLs += e.lessons.length; });
     return {
       package_version: m.package_version, updated: m.updated, coverage_summary: m.coverage_summary,
-      not_included: ed.not_included || [], units: ed.units, lessons: lessons,
-      manuscripts_total: total
+      not_included: (m.editions && m.editions[0] && m.editions[0].not_included) || [],
+      editions: eds, manuscripts_total: totalMs, lessons_total: totalLs
     };
   }
 
@@ -450,6 +461,13 @@
   function init(){
     loadManifest().then(function(raw){
       state.manifest = manifestView(raw);
+      var eds = state.manifest.editions || [];
+      eds.sort(function(a, b){
+        var ia = ED_ORDER.indexOf(edPrefix(a)), ib = ED_ORDER.indexOf(edPrefix(b));
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      state.manifest.editions = eds;
+      state.ed = eds.filter(function(e){ return edPrefix(e) === "五上"; })[0] || eds[0];
       return detectShell().then(function(sh){
         if (!sh) return null;
         state.shell = sh;
@@ -457,34 +475,52 @@
         return null;
       });
     }).then(function(){
-      renderSub(); renderUnits(); renderFoot(); renderBanner();
+      renderEditions(); renderSub(); renderUnits(); renderFoot(); renderBanner();
       autoLoad();
     }).catch(function(e){
       $("subline").textContent = "读取现成稿目录失败：" + e.message;
       setStatus("读取失败：" + e.message);
     });
   }
+  function renderEditions(){
+    var es = $("edition"), eds = state.manifest.editions || [];
+    es.innerHTML = "";
+    eds.forEach(function(ed){
+      var o = document.createElement("option");
+      o.value = ed.id;
+      o.textContent = ed.grade + "（" + ed.lessons.length + " 课）";
+      es.appendChild(o);
+    });
+    if (state.ed) es.value = state.ed.id;
+    es.onchange = function(){
+      state.ed = eds.filter(function(e){ return e.id === es.value; })[0] || eds[0];
+      state.text = "";
+      renderSub(); renderUnits(); renderFoot(); renderBanner();
+      autoLoad();
+    };
+  }
   function renderSub(){
-    var m = state.manifest;
-    $("subline").innerHTML = "教科版小学科学 <b>五年级上册</b>（2024 年审定 · 2026 秋修订）· <b>" +
-      m.units.length + " 单元 " + m.lessons.length + " 课 · 现成稿 " + m.manuscripts_total + " 篇</b> · 数据版本 v" + esc(m.package_version || "");
+    var m = state.manifest, ed = state.ed || { units: [], lessons: [], manuscripts_total: 0 };
+    $("subline").innerHTML = esc(ed.textbook || "教科版小学科学") + " · <b>" + esc(ed.grade) + "</b> · <b>" +
+      ed.units.length + " 单元 " + ed.lessons.length + " 课 · 本册现成稿 " + ed.manuscripts_total + " 篇</b>" +
+      " · 全库 " + (m.editions || []).length + " 个册次 " + (m.lessons_total || 0) + " 课 " + (m.manuscripts_total || 0) + " 篇 · 数据版本 v" + esc(m.package_version || "");
   }
   function renderUnits(){
-    var m = state.manifest, us = $("unit");
+    var ed = state.ed || { units: [], lessons: [] }, us = $("unit");
     us.innerHTML = "";
-    m.units.forEach(function(u, i){
+    ed.units.forEach(function(u, i){
       var o = document.createElement("option");
-      o.value = u.no; o.textContent = "第" + "一二三四".charAt(i) + "单元 · " + u.name;
+      o.value = u.no; o.textContent = "第" + "一二三四五六".charAt(i) + "单元 · " + u.name;
       us.appendChild(o);
     });
-    us.value = m.units[0].no;
+    if (us.options.length) us.value = ed.units[0].no;
     fillLessons();
     us.onchange = fillLessons;
   }
   function fillLessons(){
-    var m = state.manifest, no = Number($("unit").value), ls = $("lesson");
+    var ed = state.ed || { units: [], lessons: [] }, no = Number($("unit").value), ls = $("lesson");
     ls.innerHTML = "";
-    m.lessons.filter(function(x){ return x.unit === no; }).forEach(function(x){
+    ed.lessons.filter(function(x){ return x.unit === no; }).forEach(function(x){
       var o = document.createElement("option");
       o.value = x.id; o.textContent = x.id + " " + x.title + "（" + x.knowledge_points + " 个知识点）";
       ls.appendChild(o);
@@ -492,19 +528,20 @@
     if (ls.options.length) ls.selectedIndex = ls.options.length > 1 ? 1 : 0;
   }
   function renderBanner(){
-    var host = $("bannerHost"), html = "";
+    var host = $("bannerHost"), html = "", m = state.manifest;
+    var scope = (m.editions || []).length + " 个册次 " + (m.lessons_total || 0) + " 课 × 2 篇（共 " + (m.manuscripts_total || 0) + " 篇）";
     if (state.shell) {
-      html = '<div class="banner info"><b>桌面版：</b>28 课 × 2 篇（共 ' + (state.manifest.manuscripts_total || 56) +
-        ' 篇）现成稿已内置在这个程序里，下载打开就能用——不用联网、不用填 Key、不调用模型；启动时若联网会自动检查更新。</div>';
+      html = '<div class="banner info"><b>桌面版：</b>' + scope +
+        '现成稿已内置在这个程序里，下载打开就能用——不用联网、不用填 Key、不调用模型；启动时若联网会自动检查更新。</div>';
     } else {
-      html = '<div class="banner info"><b>网页版，打开就能用：</b>28 课 × 2 篇（共 ' + (state.manifest.manuscripts_total || 56) +
-        ' 篇）现成稿（上课逐字稿 / 说课稿）随页面一起提供，选课即读；不填 Key、不调用模型，也不经过任何服务器，复制、下载、打印都在你的浏览器里完成。</div>';
+      html = '<div class="banner info"><b>网页版，打开就能用：</b>' + scope +
+        '现成稿（上课逐字稿 / 说课稿）随页面一起提供，选册次、选课即读；不填 Key、不调用模型，也不经过任何服务器，复制、下载、打印都在你的浏览器里完成。</div>';
     }
     host.innerHTML = html;
   }
   function renderFoot(){
-    var m = state.manifest;
-    var ni = (m.not_included || []).join("、");
+    var m = state.manifest, ed = state.ed || { lessons: [], not_included: [], manuscripts_total: 0 };
+    var ni = ((ed.not_included && ed.not_included.length) ? ed.not_included : (m.not_included || [])).join("、");
     var shellLine = "";
     if (state.shell) {
       shellLine = "<b>桌面版 v" + esc(state.shell.shell_version || "") + "</b> · 数据 v" +
@@ -512,8 +549,8 @@
         (state.shell.synced_at ? " · 最近同步 " + esc(state.shell.synced_at) : " · 当前为内置离线数据") + "<br>";
     }
     $("foot").innerHTML = shellLine + "<b>数据范围：</b>" + esc(m.coverage_summary || "") +
-      "<br><b>本页不含：</b>" + esc(ni) +
-      "<br><b>现成稿：</b>28 课 × 2 篇 = " + m.manuscripts_total + " 篇（上课逐字稿 / 说课稿），均依据 <code>data/lessons/</code> 课时数据卡原创整理，并已逐篇通过格式质检；请老师结合班级实际核对实验细节后使用。" +
+      "<br><b>本册不含：</b>" + esc(ni) +
+      "<br><b>现成稿：</b>本册 " + ed.lessons.length + " 课 × 2 篇 = " + ed.manuscripts_total + " 篇（上课逐字稿 / 说课稿），均依据 <code>data/lessons/</code> 课时数据卡原创整理，并已逐篇通过格式质检；请老师结合班级实际核对实验细节后使用。" +
       "<br><a href=\"../index.html\">项目首页</a> · <a href=\"../USAGE.md\">使用说明</a> · <a href=\"../data/index.html\">数据覆盖</a> · <a href=\"../README.md\">README</a>";
   }
 
@@ -548,7 +585,7 @@
   $("viewRaw").onclick = function(){ state.view = "raw"; $("viewRaw").classList.add("on"); $("viewRender").classList.remove("on"); paintDoc(); };
 
   function currentLesson(){
-    var lid = $("lesson").value, m = state.manifest;
+    var lid = $("lesson").value, m = state.ed;
     if (!m) return null;
     return m.lessons.filter(function(x){ return x.id === lid; })[0] || null;
   }
@@ -561,7 +598,7 @@
   function fileName(){
     var l = currentLesson() || state.lastLesson || { id: "1.1", title: "未知" };
     var k = state.kind === "说课稿" ? "说课稿" : "上课逐字稿";
-    return "五上" + l.id + "-" + l.title + "-" + k + ".md";
+    return edPrefix(state.ed) + l.id + "-" + l.title + "-" + k + ".md";
   }
   function setBusy(b){
     state.loading = b;
@@ -694,7 +731,7 @@
     var w = window.open("", "_blank");
     if (!w) { alert("浏览器拦住了打印窗口，请允许本站弹出窗口"); return; }
     w.document.write('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' +
-      esc("五上" + (l.id || "") + "-" + (l.title || "") + "-" + (state.kind === "说课稿" ? "说课稿" : "上课逐字稿")) +
+      esc(edPrefix(state.ed) + (l.id || "") + "-" + (l.title || "") + "-" + (state.kind === "说课稿" ? "说课稿" : "上课逐字稿")) +
       '</title><style>body{font-family:"Noto Serif SC","Songti SC","SimSun","Microsoft YaHei",serif;line-height:1.85;color:#1c1c1e;font-size:14px;padding:34px 42px;}' +
       'h1{font-size:20px;margin:14px 0 8px;}h2{font-size:17px;margin:18px 0 8px;border-bottom:1px solid #e4e2dc;padding-bottom:4px;}' +
       'h3{font-size:15px;margin:14px 0 6px;}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px;}' +

@@ -20,7 +20,7 @@
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function () {
   "use strict";
 
-  var ENGINE_VERSION = "1.0.0";
+  var ENGINE_VERSION = "1.1.0";
   var DIMS = ["科学观念", "科学思维", "探究实践", "态度责任"];
 
   // ============================================================ 基础文本工具
@@ -334,6 +334,12 @@
     card.unitTotal = im ? parseInt(im[2], 10) : 0;
     var km = md.match(/\|\s*课型\s*\|\s*([^|\n]+)\|/);
     card.lessonType = km ? trim(km[1]) : "新授课";
+    // 册次信息：取数据卡表头「教材」一行，如「教科版小学科学 三年级下册」；兼容旧卡（无此行时按五上处理）
+    var tm = md.match(/\|\s*教材\s*\|\s*([^|\n]+)\|/);
+    card.textbook = tm ? trim(tm[1]) : "教科版（2026 秋修订）五年级上册";
+    var gm = card.textbook.match(/([三四五六])年级([上下])册/);
+    card.stage = gm ? gm[1] + "年级" : "五年级";
+    card.gradeCn = gm ? gm[0] : "五年级上册";
     var dm = md.match(/\|\s*数据来源\s*\|\s*([^|\n]+)\|/);
     card.dataSource = dm ? trim(dm[1]) : "";
 
@@ -447,7 +453,7 @@
     // ---------- 头部
     L.push("# 《" + T + "》上课逐字稿");
     gap();
-    L.push("【课题】教科版（2026 秋修订）五年级上册　第" + CN + "单元《" + U + "》　第 " + IDX + " 课《" + T + "》");
+    L.push("【课题】" + card.textbook + "　第" + CN + "单元《" + U + "》　第 " + IDX + " 课《" + T + "》");
     L.push("【稿型】上课逐字稿（40 分钟 · 有学生）　【课型】" + card.lessonType + "　【教材】教科版　【时长】40 分钟");
     L.push("【依据】本课课时数据卡" + (card.file ? " " + card.file : "") + "（已核对）· 全册知识清单 · 教学工作计划及进度表（2026—2027 学年）");
     L.push("【核对】单元目录、课序与课时安排依据数据卡与资料包《教学工作计划及进度表》核对；**未引用教材页码**。");
@@ -778,7 +784,7 @@
 
     L.push("# 《" + T + "》说课稿");
     gap();
-    L.push("【课题】教科版（2026 秋修订）五年级上册　第" + CN + "单元《" + U + "》　第 " + IDX + " 课《" + T + "》");
+    L.push("【课题】" + card.textbook + "　第" + CN + "单元《" + U + "》　第 " + IDX + " 课《" + T + "》");
     L.push("【稿型】说课稿（8–10 分钟）　【课型】" + card.lessonType + "　【教材】教科版　【时长】说课约 9 分钟（对应 40 分钟课堂）");
     L.push("【依据】本课课时数据卡" + (card.file ? " " + card.file : "") + "（已核对）· 全册知识清单 · 教学工作计划及进度表（2026—2027 学年）");
     L.push("【核对】单元目录、课序与课时安排依据数据卡与资料包《教学工作计划及进度表》核对；**未引用教材页码**。");
@@ -795,7 +801,7 @@
     // ---------- 一、说教材
     L.push("## 一、说教材（教材分析）");
     gap();
-    L.push("各位评委老师好，我说课的内容是教科版小学科学五年级上册第" + CN + "单元《" + U + "》的第 " + IDX + " 课《" + T + "》，课型为" + card.lessonType + "。");
+    L.push("各位评委老师好，我说课的内容是教科版小学科学" + card.gradeCn + "第" + CN + "单元《" + U + "》的第 " + IDX + " 课《" + T + "》，课型为" + card.lessonType + "。");
     if (card.position) L.push("");
     if (card.position) L.push(card.position);
     L.push("");
@@ -807,7 +813,7 @@
     // ---------- 二、说学情
     L.push("## 二、说学情（学情分析）");
     gap();
-    L.push(card.student || "五年级学生具备一定的观察、记录和小组合作能力，但抽象概括能力仍在发展中。");
+    L.push(card.student || (card.stage + "学生具备一定的观察、记录和小组合作能力，但抽象概括能力仍在发展中。"));
     gap();
     L.push("**设计意图**：学情不是走过场，它直接决定教学从哪里起步、在哪里用力。根据上面的分析，本课的着力点是：" + shortTitle(misc, 60) + "。教学时我把它当作宝贵的生成资源，先让学生说、再让学生试，最后用证据说话。");
     gap();

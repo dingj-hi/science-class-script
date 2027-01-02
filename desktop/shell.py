@@ -3,7 +3,7 @@
 """小学科学出稿台 · 桌面版（薄壳程序）
 
 它只做三件事：
-  1. 把内置的网页、课程数据卡与 56 篇现成稿放进一个本地 HTTP 服务（只监听 127.0.0.1，外面访问不到）
+  1. 把内置的网页、课程数据卡与 256 篇现成稿（五个册次）放进一个本地 HTTP 服务（只监听 127.0.0.1，外面访问不到）
   2. 启动时后台联网检查更新：GitHub 上的内容更新后，自动同步到本机缓存（断网就用内置快照）
   3. 用 Edge / Chrome 的「--app」方式打开一个像桌面软件的窗口；窗口关了，程序自动退出
 
@@ -32,7 +32,7 @@ from pathlib import Path
 
 APP_NAME = "小学科学出稿台"
 APP_ID = "science-class-script-desktop"
-SHELL_VERSION = "1.2.0"
+SHELL_VERSION = "1.3.0"
 REMOTE_BASE = "https://dingj-hi.github.io/science-class-script/"
 DEFAULT_PORT = 8790
 PORT_TRIES = 12
@@ -117,13 +117,24 @@ def _atomic_write(path: Path, data: bytes) -> None:
     os.replace(tmp, path)
 
 def _manuscript_files(manifest: dict) -> list[str]:
-    """从 manifest 里取出全部现成稿相对路径（每课 2 篇：逐字稿 + 说课稿）。"""
-    ed = (manifest.get("editions") or [{}])[0]
+    """从 manifest 里取出全部册次的现成稿相对路径（每课 2 篇：逐字稿 + 说课稿）。"""
     out: list[str] = []
-    for x in ed.get("lessons", []):
-        ms = x.get("manuscripts") or {}
-        for kind in ("逐字稿", "说课稿"):
-            f = (ms.get(kind) or {}).get("file")
+    for ed in manifest.get("editions") or [{}]:
+        for x in ed.get("lessons", []):
+            ms = x.get("manuscripts") or {}
+            for kind in ("逐字稿", "说课稿"):
+                f = (ms.get(kind) or {}).get("file")
+                if f:
+                    out.append(f)
+    return out
+
+
+def _lesson_files(manifest: dict) -> list[str]:
+    """从 manifest 里取出全部册次的课时数据卡相对路径。"""
+    out: list[str] = []
+    for ed in manifest.get("editions") or [{}]:
+        for x in ed.get("lessons", []):
+            f = x.get("file")
             if f:
                 out.append(f)
     return out
@@ -152,10 +163,14 @@ def sync(verbose: bool = True, force: bool = False) -> dict:
                     log(f"已是最新 v{version}，跳过下载")
                 return res
 
-            ed = manifest.get("editions", [{}])[0]
-            lessons = [x.get("file") for x in ed.get("lessons", []) if x.get("file")]
+            lessons = _lesson_files(manifest)
             if not lessons:
                 raise RuntimeError("manifest 里没有课时文件列表")
+            extras = []
+            for ed in manifest.get("editions") or []:
+                for f in (ed.get("extra_files") or {}).values():
+                    if f:
+                        extras.append(f)
             for rel in lessons:
                 if not rel.startswith("data/") or ".." in rel:
                     raise RuntimeError("课时路径异常：" + str(rel))
@@ -164,7 +179,7 @@ def sync(verbose: bool = True, force: bool = False) -> dict:
                     raise RuntimeError("现成稿路径异常：" + str(rel))
 
             # 并发取回全部文件并校验，再一起落盘（避免半截更新把数据弄坏）
-            todo = ["app/index.html", "bundle/science-class-script.bundle.md"] + lessons + ms_files
+            todo = ["app/index.html", "bundle/science-class-script.bundle.md"] + lessons + ms_files + extras
             with ThreadPoolExecutor(max_workers=6) as pool:
                 got = dict(zip(todo, pool.map(_fetch_retry, todo)))
             page = got["app/index.html"]

@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.0.0 (2027-01-02)
+
+**扩为多册次：三下 / 四上 / 四下 / 五上 / 五下 五册 128 课，内置现成稿 256 篇。**
+
+- 新增 4 个册次共 **100 张课时数据卡**（`data/lessons/` 文件名带册次前缀）：三下 24、四上 24、四下 24、五下 28；五上 28 张保持原名不动
+  - 三下知识点 113、四上 170、四下 171、五下 154，全库合计 128 课 804 个知识点（五上 196）
+  - 每张卡仍为 11 节同格式；无「学情分析 / 教材定位 / 板书」的教案由卡库按单元、课序、目标、活动自动补齐（板书 100/100 有内容）
+  - 资料解析补强：无冒号器材行、同行粘连的多维目标、跨行流程分区、多种栏目头写法
+- 新增 **200 篇现成稿**（`data/manuscripts/`，文件名 `{册次}{课号}-{课题}-上课逐字稿.md` / `…-说课稿.md`），全部通过 `scripts/check_output.py` 18 项门槛（200/200）
+- `app/engine.js` 引擎 **1.1.0**：去掉「五年级上册」硬编码；`parseCard()` 读卡内 `| 教材 |` 行得出教材名 / 学段 / 年级称谓，逐字稿与说课稿的【课题】、学情默认句、说课开场均按卡内册次输出
+- `data/manifest.json` 升级 **1.0.0**：`editions` 由 1 个扩为 5 个（`jkn-3b` 三下 / `jkn-4a` 四上 / `jkn-4b` 四下 / `jkn-5a-2026autumn` 五上 / `jkn-5b` 五下，`[0]` 仍为五上），每册含 `id / textbook / grade / unit_count / lesson_count / units / lessons / extra_files / card_fields / not_included`；顶层 `lessons_total: 128`、`manuscripts_total: 256`、`total_knowledge_points: 804`、`grades_covered`
+- 新增 8 个配套文件：`data/{三下,四上,四下,五下}-知识清单.md` 与 `data/{册次}-教学计划.md`（版本结构表、周次建议 24 课→12 周 / 28 课→14 周、单元要点），并登记到各册 `extra_files`
+- `app/index.html`：新增「册次」下拉（默认五上），页头 / 单元 / 课次 / 稿件 / 文件名 / 打印标题全部跟着当前册次切换；页脚显示「全库 5 个册次 128 课 256 篇 · 数据版本 v1.0.0」
+- `desktop/shell.py` 壳版本 **1.3.0**：同步列表遍历所有册次的稿件、课时卡与配套文件，页面与状态栏改为多册次口径（`/api/shell` 带 `manuscripts_total`）
+- `desktop/build.py`：打包前的暂存目录改为覆盖写入、不再整目录删除（可在沙箱里直接跑）
+- `download/科学出稿台.exe` 重新打包（壳 1.3.0 · 数据 v1.0.0 · 约 10.8 MB）：内置 **五册 128 张数据卡 + 256 篇现成稿 + 8 个配套文件**
+- `data/index.html` 由 manifest 重建：五册 128 张卡一览，每课带数据卡 / 逐字稿 / 说课稿链接与知识点、字数
+- 文档：`README.md`、`USAGE.md`、`SKILL.md`（版本 1.0.0）、`index.html`、`desktop/README.md`、`data/README.md` 数据范围与篇数同步；`references/textbook-index.md` 覆盖表扩为五册并补四册单元课序目录；`bundle/science-class-script.bundle.md` 重建
+
 ## v0.9.0 (2027-01-03)
 
 **56 篇现成稿内置：网页版与桌面版打开即读，去掉模型设置与 AI 写稿入口。**

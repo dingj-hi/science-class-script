@@ -20,14 +20,14 @@ NAME = "科学出稿台"
 
 
 def stage_webroot() -> None:
-    if STAGE.exists():
-        shutil.rmtree(STAGE)
-    (STAGE / "app").mkdir(parents=True)
+    # 直接覆盖写入，不整目录删除（避免触发环境的批量删除确认）
+    (STAGE / "app").mkdir(parents=True, exist_ok=True)
     shutil.copy2(REPO / "app" / "index.html", STAGE / "app" / "index.html")
     shutil.copy2(REPO / "app" / "engine.js", STAGE / "app" / "engine.js")
     shutil.copytree(REPO / "data", STAGE / "data",
-                    ignore=shutil.ignore_patterns("*.orig", ".gitkeep"))
-    shutil.copytree(REPO / "bundle", STAGE / "bundle")
+                    ignore=shutil.ignore_patterns("*.orig", ".gitkeep"),
+                    dirs_exist_ok=True)
+    shutil.copytree(REPO / "bundle", STAGE / "bundle", dirs_exist_ok=True)
     n = sum(1 for _ in STAGE.rglob("*") if _.is_file())
     print(f"已准备内置网页与数据：{STAGE}（{n} 个文件）")
 
